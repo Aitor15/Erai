@@ -240,6 +240,7 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin
 .del-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ap-toggle { color: var(--ink); font-weight: 500; cursor: pointer; }
 .ap-toggle input { width: auto !important; }
+.vj-calc { display: grid; gap: 6px; margin-top: 8px; }
 .coche-row input:disabled { opacity: .45; }
 /* "Nork hartu du autoa?" — ordenatuta */
 .coches .coche-row { gap: 8px; padding: 10px 2px; grid-template-columns: minmax(0, 1fr); }
@@ -527,8 +528,8 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="config.js?v=20261204c"></script>
-<script src="firebase-shim.js?v=20261204c"></script>
+<script src="config.js?v=20261204d"></script>
+<script src="firebase-shim.js?v=20261204d"></script>
 </head>
 <body>
 <header class="top">
@@ -1832,7 +1833,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
         { id: "fecha", label: "Data", type: "date", required: true, def: today() },
         { id: "componente", label: "Kidea", type: "select", required: true, options: state.componentes.map((c) => [c.id, c.nombre]) },
         { id: "boloId", label: "Emanaldia", type: "select", full: true, options: [["", "Emanaldirik gabe"], ...[...state.bolos].sort((a, b) => (a.fecha || "9999").localeCompare(b.fecha || "9999")).map((b) => [b.id, boloName(b.id)])] },
-        { id: "trayecto", label: "Ibilbidea", type: "text", placeholder: "Donostia – Bilbo", full: true },
+        { id: "trayecto", label: "Ibilbidea", type: "text", list: "dl-rutas", placeholder: "Azpeitia – Gasteiz", full: true },
         { id: "tipo", label: "Gastu mota", type: "select", options: TIPOS_GASTO.map((t) => [t, tipoEu(t)]), def: TIPOS_GASTO[0] },
         { id: "km", label: "Kilometroak", type: "number", step: "1", min: "0" },
         { id: "eurKm", label: "Km-ko prezioa (€)", type: "number", step: "0.01", min: "0", def: num(state.ajustes.eurKm) || EURKM_DEF },
@@ -1928,13 +1929,13 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
       </div>
       <datalist id="dl-clientes">${clientes.map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
       <datalist id="dl-triki">${[...new Set(state.abestiak.map((a) => a.triki).filter(Boolean))].sort().map((x) => `<option value="${esc(x)}">`).join("")}</datalist>
-      <datalist id="dl-rutas">${state.rutas.map((r) => `<option value="${esc(r.trayecto)}">`).join("")}</datalist>`;
+      <datalist id="dl-rutas">${[...new Set(state.rutas.map((r) => r.trayecto).filter(Boolean))].map((t) => `<option value="${esc(t)}">`).join("")}</datalist>`;
     $("overlay").hidden = false;
     const first = $("dialog").querySelector("input:not([type=checkbox]):not([type=radio]), select");
     if (first) first.focus();
     if (kind === "bolo") { syncFacturaNum(); syncPagoExtra(); updateCalc(); updateCoches(); }
     if (kind === "abestia" && $("fld-bpm")) { $("fld-bpm").insertAdjacentHTML("afterend", `<button type="button" class="metro-b" data-metro-input data-metro-key="form" style="justify-self:start;margin-top:4px">♩ Entzun</button>`); }
-    if (kind === "viaje") updateKm(false);
+    if (kind === "viaje") { viajeCalcInit(values, ro); updateKm(false); }
     if (kind === "materiala" || kind === "bolo") updatePagTotal();
     if (kind === "materiala") updateMatCalc();
   }
@@ -2058,6 +2059,9 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     }
     if (current.kind === "bolo") { syncPagoExtra(); updateCalc(); updateCoches(); }
     if (current.kind === "viaje" && e.target.id === "fld-tipo") updateKm(true);
+    if (current.kind === "viaje" && e.target.id === "vj-ida") { if ($("vj-note").dataset.km1) vjApply(); else { const f = e.target.checked ? 2 : 0.5, k = $("fld-km"), pe = $("fld-peajes"); if (k.value !== "") k.value = Math.round(num(k.value) * f); if (pe.value !== "") pe.value = round2(num(pe.value) * f).toFixed(2); updateKm(true); } }
+    if (current.kind === "viaje" && e.target.id === "vj-ap") { if ($("fld-trayecto").value.trim()) vjCalc(); else if (!e.target.checked) { $("fld-peajes").value = "0.00"; updateKm(true); } }
+    if (current.kind === "viaje" && e.target.id === "fld-trayecto" && e.target.value.trim() && e.target.value.trim() !== ($("vj-note") || {}).dataset?.tray) vjCalc();
   });
 
   // ---------- Metronomoa (Web Audio; ez du ezer deskargatzen) ----------
@@ -2145,6 +2149,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     }
     if (current && current.kind === "stage") { if (id === "btn-print") { document.body.classList.add("printing-stage"); try { window.print(); } finally { setTimeout(() => document.body.classList.remove("printing-stage"), 500); } return; } if (id === "btn-stage-edit" && !state.limited) return openSetlist(current.id); if (id === "btn-stage-pdf") { const sl = state.setlistak.find((x) => x.id === current.id); if (sl) exportSetlistPdf([sl]); return; } }
     const cb = e.target.closest(".coche-calc"); if (cb) return calcRuta(cb.closest(".coche-row"), cb);
+    if (e.target.closest("#vj-calc-btn")) { e.preventDefault(); return vjCalc(); }
   });
 
   function confirmDelete() {
@@ -2184,6 +2189,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     if (newPin && !/^\d{4,8}$/.test(newPin)) { $("form-err").textContent = "PINak 4-8 zenbaki izan behar ditu."; return; }
     if (current.kind === "bolo" && data.cena !== false) data.afariOrdainketak = {};
     if (current.kind === "bolo" && "konfirmatuta" in data) { data.zalantzan = data.konfirmatuta === false; delete data.konfirmatuta; }
+    if (current.kind === "viaje" && $("vj-ida")) { data.idaVuelta = $("vj-ida").checked; data.autobidea = $("vj-ap").checked; }
     if (current.kind === "bolo") data.extraCena = data.cena === false ? (prev && prev.cena === false && has(prev.extraCena) ? num(prev.extraCena) : tarifa().extra) : 0;
     if (current.kind === "materiala" && (!data.banatu || !data.banatu.length)) { $("form-err").textContent = "Markatu kide bat gutxienez banaketan."; return; }
     if (current.kind === "materiala" && !Object.keys(data.ordainketak || {}).length) { $("form-err").textContent = "Idatzi nork ordaindu duen."; return; }
@@ -2564,6 +2570,53 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
       } catch (er) { if (fatal(er)) throw er; }
     }
     return null;
+  }
+  // ---------- Bidaia solteak: km eta bidesariak automatikoki (emanaldiko autoen antzera) ----------
+  function viajeCalcInit(values, ro) {
+    const w = $("wrap-trayecto"); if (!w) return;
+    const ida = values.idaVuelta !== undefined ? values.idaVuelta !== false : !values.id;
+    const ap = values.autobidea !== undefined ? !!values.autobidea : (values.id ? num(values.peajes) > 0 : true);
+    w.insertAdjacentHTML("beforeend", `<div class="vj-calc">
+      <div class="coche-line">
+        ${ro ? "" : `<button type="button" class="btn small" id="vj-calc-btn">Kalkulatu km-ak</button>`}
+        <label class="mini ap-toggle"><input type="checkbox" id="vj-ida" ${ida ? "checked" : ""} ${ro ? "disabled" : ""}> Joan-etorria</label>
+        <label class="mini ap-toggle"><input type="checkbox" id="vj-ap" ${ap ? "checked" : ""} ${ro ? "disabled" : ""}> Bidesaria</label>
+      </div>
+      <div class="meta" id="vj-note"></div></div>`);
+  }
+  function vjApply() {
+    const box = $("vj-note"); if (!box || !box.dataset.km1) return;
+    const ida = $("vj-ida").checked, f = ida ? 2 : 1, ap = $("vj-ap").checked;
+    const km1 = num(box.dataset.km1), pe1 = ap ? num(box.dataset.pe1) : 0;
+    $("fld-km").value = Math.round(km1 * f);
+    $("fld-peajes").value = round2(pe1 * f).toFixed(2);
+    if ($("fld-tipo").value !== TIPOS_GASTO[0]) $("fld-tipo").value = TIPOS_GASTO[0];
+    box.textContent = box.dataset.base + (ida ? ", ×2 joan-etorria" : ", joatea bakarrik") + ".";
+    updateKm(true);
+  }
+  async function vjCalc() {
+    const btn = $("vj-calc-btn"), box = $("vj-note"); if (!box || box.dataset.busy) return;
+    const tray = $("fld-trayecto").value.trim(), ap = $("vj-ap").checked;
+    if (!tray) { box.textContent = "Idatzi ibilbidea, adibidez: Azpeitia – Gasteiz."; return; }
+    if (!rutaKey(tray)) { box.textContent = "Idatzi abiapuntua eta helmuga marratxo batez bereizita: Azpeitia – Gasteiz."; return; }
+    const saved = rutaGuardada(tray, ap);
+    if (saved) {
+      box.dataset.km1 = num(saved.km); box.dataset.pe1 = num(saved.peajes); box.dataset.tray = tray;
+      box.dataset.base = `Gordetako ibilbidea${ap ? " (autobidetik)" : " (bidesaririk gabe)"}: ${num(saved.km)} km eta ${money(num(saved.peajes))} bidesari joaneko`;
+      return vjApply();
+    }
+    if (typeof window.sustraiRouteKm !== "function") { box.textContent = "Kalkulu automatikoa ez dago erabilgarri. Idatzi km-ak eta bidesariak eskuz."; return; }
+    box.dataset.busy = "1"; if (btn) { btn.disabled = true; btn.textContent = "Kalkulatzen…"; } box.textContent = "Ibilbidea kalkulatzen…";
+    try {
+      const gm = await window.sustraiRouteKm(tray, ap);
+      if (!gm) throw new Error("no route");
+      const pe = ap ? round2(num(gm.peajes)) : 0;
+      box.dataset.km1 = gm.km; box.dataset.pe1 = pe; box.dataset.tray = tray;
+      box.dataset.base = `${gm.fuente || "Google Maps"}: ${String(gm.km).replace(".", ",")} km joaneko, ${gm.ruta} bidez${ap ? `; ${money(pe)} bidesari` : ", bidesaririk gabe"}`;
+      vjApply();
+      if (state.canWrite && state.db) { try { await state.db.collection("rutas").doc(rutaKey(tray) + (ap ? "__ap" : "__doan")).set({ autobidea: ap, trayecto: tray, km: num(gm.km), peajes: pe, actualizado: new Date().toISOString() }); } catch (er) {} }
+    } catch (er) { box.textContent = "Ezin izan da ibilbidea kalkulatu. Egiaztatu herrien izenak edo idatzi km-ak eskuz."; }
+    finally { delete box.dataset.busy; if (btn) { btn.disabled = false; btn.textContent = "Berriro kalkulatu"; } }
   }
   async function calcRuta(row, btn) {
     if (row.dataset.busy) return;
