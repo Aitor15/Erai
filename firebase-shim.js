@@ -1,4 +1,4 @@
-/* Sustrai kontuak — Firebase egokitzailea.
+/* ERAI — Firebase egokitzailea.
    Aplikazioak erabiltzen duen window.claude.use(...) interfazea Firebase-ren gainean eskaintzen du:
    db (Firestore), user (saioa), downloads (fitxategiak deskargatu). Besteak (sample, mcp) ez daude. */
 (function () {
@@ -351,7 +351,7 @@
   async function backup() {
     const out = await collectAll();
     const d = new Date().toISOString().slice(0, 10);
-    downloads.save({ filename: `sustrai-babeskopia-${d}.json`, data: new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }) });
+    downloads.save({ filename: `erai-babeskopia-${d}.json`, data: new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }) });
   }
   async function importJson(file) { return importData(JSON.parse(await file.text())); }
   async function importData(data) {
@@ -393,7 +393,7 @@
       const k = b.dataset.bk, item = (w._list || []).find((x) => x.id === b.dataset.id);
       if (k === "close") return w.remove();
       if (k === "now") { b.disabled = true; try { await makeBackup(true); await fill(); } catch (er) { alert("Errorea: " + (er.code || er.message)); } b.disabled = false; return; }
-      if (k === "dl" && item) return downloads.save({ filename: `sustrai-babeskopia-${item.id}.json`, data: new Blob([JSON.stringify(JSON.parse(item.json), null, 2)], { type: "application/json" }) });
+      if (k === "dl" && item) return downloads.save({ filename: `erai-babeskopia-${item.id}.json`, data: new Blob([JSON.stringify(JSON.parse(item.json), null, 2)], { type: "application/json" }) });
       if (k === "restore" && item) {
         if (!confirm(`${item.id}-ko babeskopia leheneratu? Data horretako dokumentuak berriro idatziko dira (geroztik sortutakoak ez dira ezabatzen).`)) return;
         try { const n = await importData(JSON.parse(item.json)); alert(n + " dokumentu leheneratuta ✓"); location.reload(); } catch (er) { alert("Errorea: " + (er.code || er.message)); }

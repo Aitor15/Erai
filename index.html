@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERAI</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#141012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ERAI">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -527,8 +527,8 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="config.js?v=20261204b"></script>
-<script src="firebase-shim.js?v=20261204b"></script>
+<script src="config.js?v=20261204c"></script>
+<script src="firebase-shim.js?v=20261204c"></script>
 </head>
 <body>
 <header class="top">
@@ -1346,7 +1346,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   const ymd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   function boloEvents(b) {
     if (!b || !/^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "")) return [];
-    const title = "Sustrai · " + (b.evento || "Emanaldia");
+    const title = "ERAI · " + (b.evento || "Emanaldia");
     const loc = b.helbidea || b.evento || "";
     const desc = [hTxt(b) ? "Ordutegia: " + hTxt(b) : "",
       hhmm(b.elkartu) || b.elkartuLekua ? "Elkartu: " + [hhmm(b.elkartu), b.elkartuLekua].filter(Boolean).join(" · ") : "",
@@ -1364,7 +1364,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     });
   }
   function icsText(bolos) {
-    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sustrai erromeria//EU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Sustrai"];
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ERAI//EU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:ERAI"];
     const now = icsUtc(new Date());
     bolos.flatMap(boloEvents).forEach((e) => {
       L.push("BEGIN:VEVENT", `UID:${e.uid}@sustrai-erromeria`, `DTSTAMP:${now}`);
@@ -1393,7 +1393,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   }
   const gcalUrl = (b) => { const ev = boloEvents(b); if (!ev.length) return ""; const e = ev[0];
     const dates = e.allDay ? `${e.d0}/${e.d1}` : `${icsUtc(e.st)}/${icsUtc(ev[ev.length - 1].en)}`;
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Sustrai · " + (b.evento || "Emanaldia")) + "&dates=" + dates + "&location=" + encodeURIComponent(e.loc) + "&details=" + encodeURIComponent(e.desc); };
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("ERAI · " + (b.evento || "Emanaldia")) + "&dates=" + dates + "&location=" + encodeURIComponent(e.loc) + "&details=" + encodeURIComponent(e.desc); };
   const mapsUrl = (b) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.helbidea || b.evento || "");
 
   // ================= EMANALDIAREN FITXA =================
@@ -1690,7 +1690,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
         </ul>
       </div>`;
     const tit = sorted.filter((c) => !c.ordezkoa), ord = sorted.filter((c) => c.ordezkoa);
-    const body = tit.length ? table(tit) : `<div class="card empty"><strong>Oraindik ez dago kiderik</strong>Gehitu Sustraiko kide bakoitza.</div>`;
+    const body = tit.length ? table(tit) : `<div class="card empty"><strong>Oraindik ez dago kiderik</strong>Gehitu ERAIko kide bakoitza.</div>`;
     const ordHtml = `<section style="display:grid;gap:12px;margin-top:10px">
       <div class="section-head"><div><h2>Ordezkoak</h2><p class="hint">Noizean behin jotzen dutenak. Emanaldi batean jotzen badute, markatu "Nork jo zuen" atalean.</p></div>${addBtn("ordezkoa", "Gehitu ordezkoa")}</div>
       ${loadingOr("componentes", ord.length ? table(ord) : `<div class="card empty"><strong>Ez dago ordezkorik</strong>Gehitu taldean noizean behin jotzen dutenak.</div>`)}
@@ -1713,7 +1713,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
       : `<div class="card empty"><strong>Oraindik ez dago ibilbiderik gordeta</strong>Gehitu maiz egiten dituzuenak, edo zuzendu bat emanaldi batean eta bere kabuz gordeko da.</div>`}
     </section>`;
     return `<section style="display:grid;gap:12px">
-      <div class="section-head"><div><h2>Kideak</h2><p class="hint">Sustraiko kideak.</p></div>${addBtn("componente", "Gehitu kidea")}</div>
+      <div class="section-head"><div><h2>Kideak</h2><p class="hint">ERAIko kideak.</p></div>${addBtn("componente", "Gehitu kidea")}</div>
       ${loadingOr("componentes", body)}
     </section>${ordHtml}
     <section style="display:grid;gap:12px;margin-top:10px">${ajustes}</section>${rutasHtml}`;
@@ -2326,7 +2326,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     const kids = [];
     pages.forEach((ops, i) => {
       const body = ops.map((o) => o.t !== undefined ? `${o.c || "0 0 0"} rg BT /F${o.b ? 2 : 1} ${o.s} Tf ${o.x.toFixed(2)} ${o.y.toFixed(2)} Td (${enc(o.t)}) Tj ET` : o.raw).join("\n")
-        + `\n0.45 0.45 0.45 rg BT /F1 8 Tf 40 28 Td (${enc("Sustrai erromeria · " + (i + 1) + "/" + pages.length)}) Tj ET`;
+        + `\n0.45 0.45 0.45 rg BT /F1 8 Tf 40 28 Td (${enc("ERAI · " + (i + 1) + "/" + pages.length)}) Tj ET`;
       const c = add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
       kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`));
     });
@@ -2377,7 +2377,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     list.forEach((sl, k) => {
       if (k > 0) newPage();
       const inf = setlistInfo(sl), gs = slGroups(sl.items);
-      text("SUSTRAI", { s: 12, b: true, c: GREY }); right(fdate(today()) + "an sortua", { s: 8, c: GREY }); y -= 26;
+      text("ERAI", { s: 12, b: true, c: GREY }); right(fdate(today()) + "an sortua", { s: 8, c: GREY }); y -= 26;
       text(fit(String(sl.izena || "Setlista").toUpperCase(), 515, 22), { s: 22, b: true }); y -= 16;
       text([sl.boloId ? boloName(sl.boloId) : "", durTxt(inf)].filter(Boolean).join("  ·  "), { s: 10, c: GREY }); y -= 10;
       rule(2, RED); y -= 22;
@@ -2404,7 +2404,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     });
     pages.push(ops);
     const bytes = pdfBytes(pages);
-    const fname = list.length === 1 ? `Setlista-${String(list[0].izena || "setlista").replace(/[^\w\-]+/g, "_")}.pdf` : `Sustrai-setlistak-${state.year === "all" ? "guztia" : state.year}.pdf`;
+    const fname = list.length === 1 ? `Setlista-${String(list[0].izena || "setlista").replace(/[^\w\-]+/g, "_")}.pdf` : `ERAI-setlistak-${state.year === "all" ? "guztia" : state.year}.pdf`;
     let dl = null; try { dl = await window.claude.use("downloads"); } catch (er) {}
     if (!dl) { toast("Ikuspegi honetan ezin da PDFa deskargatu."); return; }
     try { await dl.save({ filename: fname, data: new Blob([bytes], { type: "application/pdf" }) }); toast("PDFa deskargatuta ✓"); }
@@ -2426,7 +2426,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
       right(money(x.amount), { b: true, c: withState && x.paid ? GREY : undefined });
       y -= 15;
     });
-    text("SUSTRAI", { s: 22, b: true }); text("· nork nori zor dio", { x: L + pdfWidth("SUSTRAI ", 22) + 4, s: 22, b: true, c: RED }); y -= 20;
+    text("ERAI", { s: 22, b: true }); text("· nork nori zor dio", { x: L + pdfWidth("ERAI ", 22) + 4, s: 22, b: true, c: RED }); y -= 20;
     text(`Epea: ${periodoTxt()}  ·  ${fdate(today())}an sortua`, { s: 10, c: GREY }); y -= 12;
     rule(2, RED); y -= 24;
     text("Ordaintzeko daudenak", { s: 14, b: true }); y -= 16;
@@ -2496,7 +2496,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     }
     pages.push(ops);
     const bytes = pdfBytes(pages);
-    const fname = `Sustrai-zorrak-${state.year === "all" ? "guztia" : state.year}-${today()}.pdf`;
+    const fname = `ERAI-zorrak-${state.year === "all" ? "guztia" : state.year}-${today()}.pdf`;
     let dl = null; try { dl = await window.claude.use("downloads"); } catch (er) {}
     if (!dl) { toast("Ikuspegi honetan ezin da PDFa deskargatu."); return; }
     try { await dl.save({ filename: fname, data: new Blob([bytes], { type: "application/pdf" }) }); toast("PDFa deskargatuta ✓"); }
