@@ -4,12 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERAI</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#141012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ERAI">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
-<link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -407,6 +404,28 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 .lt-pill { border: 1px solid #4a4a4a; background: transparent; color: #ddd; border-radius: 999px; padding: 3px 10px; font: 600 12px var(--font-body); cursor: pointer; }
 @media (max-width: 640px) { .has-letra .st-side { grid-template-columns: 66px 78px; } .stage-list .st-l { display: none !important; } .st-lm { display: block; grid-column: 2; grid-row: 2; margin-top: -6px; } .stage-list li > .st-side { grid-column: 3; grid-row: 1; } .stage-list li > .st-n { grid-row: 1; } }
 @media print { #letra-panel, .lt-btn { display: none !important; } }
+/* ---- Letraren editorea ---- */
+#letra-panel { display: flex !important; flex-direction: column; } #letra-panel > .lt-body { flex: 1 1 auto; min-height: 0; }
+.lt-rich { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lt-rich > div, .lt-rich > p { margin: 0 0 .25em; min-height: 1em; }
+.lt-edit-btn { border: 1px solid #4a4a4a; background: #161616; color: #fff; border-radius: 10px; padding: 8px 10px; font: 700 14px var(--font-body); cursor: pointer; }
+.lt-tools { display: none; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 0 4px; }
+#letra-panel.editing .lt-tools { display: flex; }
+#letra-panel.editing .lt-tr, #letra-panel.editing .lt-size, #letra-panel.editing .lt-edit-btn, #letra-panel.editing .lt-bottom { display: none; }
+.lt-tools button, .lt-tools select { border: 1px solid #3a3a3a; background: #161616; color: #fff; border-radius: 8px; min-width: 36px; height: 36px; padding: 0 9px; font: 600 14px var(--font-body); cursor: pointer; }
+.lt-tools select { padding: 0 6px; max-width: 150px; }
+.lt-tools select option { color: #000; background: #fff; }
+.lt-tools .sep { width: 1px; height: 26px; background: #3a3a3a; margin: 0 2px; }
+.lt-tools .sw { width: 26px; min-width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid #3a3a3a; }
+.lt-tools .sw.hl { border-radius: 6px; }
+.lt-tools .lt-lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; font-weight: 700; }
+.lt-tools input[type=color] { width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+#letra-panel.editing .lt-body { outline: 2px dashed #4a4a4a; outline-offset: -2px; border-radius: 8px; padding: 12px; cursor: text; -webkit-user-modify: read-write; }
+.lt-editbar { display: none; gap: 8px; padding-top: 10px; }
+#letra-panel.editing .lt-editbar { display: flex; }
+.lt-editbar .btn { flex: 1; justify-content: center; background: #161616; color: #fff; border-color: #4a4a4a; }
+.lt-editbar .btn.primary { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .lt-tools button, .lt-tools select { height: 40px; } }
 /* ---- Laburpena ---- */
 .lab-sub { list-style: none; padding: 10px 14px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--muted); border-top: 2px solid var(--line); }
 @media (max-width: 640px) { .lab-years .row { grid-template-columns: 52px repeat(4, minmax(0, 1fr)) !important; font-size: 13px; } .lab-years .row > * { display: block !important; } .lab-years .ledger-head { display: grid !important; grid-template-columns: 52px repeat(4, minmax(0, 1fr)) !important; font-size: 10px; } }
@@ -435,6 +454,10 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 .st-side { display: grid; grid-template-columns: 74px 92px; gap: 8px; align-items: center; }
 .st-side .st-k { display: flex; justify-content: center; }
 .st-side .st-m { display: flex; justify-content: flex-end; }
+.st-side .st-m.ed { flex-direction: column; align-items: flex-end; gap: 4px; }
+.bpm-ed { border: 1px dashed #5a5a5a; background: transparent; color: #a6a6a6; border-radius: 999px; padding: 2px 9px; font: 600 11px var(--font-body); cursor: pointer; white-space: nowrap; }
+.bpm-ed:hover { color: #fff; border-color: #a6a6a6; }
+@media print { .bpm-ed { display: none; } }
 .st-side .metro-b.big { margin-left: 0; min-width: 84px; justify-content: center; }
 .stage-dialog select.konp-sel { width: 74px !important; text-align: center; text-align-last: center; padding-left: 8px; padding-right: 18px; }
 @media (max-width: 640px) { .st-side { grid-template-columns: 66px 78px; gap: 6px; } .stage-dialog select.konp-sel { width: 66px !important; } .st-side .metro-b.big { min-width: 72px; } }
@@ -528,8 +551,442 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="config.js?v=20261204d"></script>
-<script src="firebase-shim.js?v=20261204d"></script>
+<script src="config.js?v=20261208c"></script>
+<script>/* ERAI — Firebase egokitzailea.
+   Aplikazioak erabiltzen duen window.__sapi.use(...) interfazea Firebase-ren gainean eskaintzen du:
+   db (Firestore), user (saioa), downloads (fitxategiak deskargatu). Besteak (sample, mcp) ez daude. */
+(function () {
+  "use strict";
+  const CFG = window.SUSTRAI_CONFIG || {};
+  const ADMIN = String(CFG.adminEmail || "").trim().toLowerCase();
+  let fs = null, auth = null, initError = null;
+  try {
+    firebase.initializeApp(CFG.firebase);
+    auth = firebase.auth();
+    fs = firebase.firestore();
+    fs.settings({ ignoreUndefinedProperties: true });
+  } catch (e) { initError = e; console.error("Firebase:", e); }
+
+  // ---- Saioa: admina Google-rekin, besteak izenik gabe (anonimoki) ----
+  const authReady = new Promise((resolve) => {
+    if (!auth) return resolve(null);
+    let tried = false;
+    auth.getRedirectResult().catch(() => {});
+    auth.onAuthStateChanged((u) => {
+      if (u) return resolve(u);
+      if (tried) return resolve(null);
+      tried = true;
+      auth.signInAnonymously().catch((e) => { console.error(e); resolve(null); });
+    });
+  });
+  const isAdminUser = (u) => !!(u && !u.isAnonymous && u.email && u.email.toLowerCase() === ADMIN);
+
+  // ---- Datu-basea ----
+  const isPlain = (v) => v && typeof v === "object" && !Array.isArray(v) && !(v instanceof Date) && Object.getPrototypeOf(v) === Object.prototype;
+  function flatten(obj, pre, out) {
+    Object.keys(obj).forEach((k) => {
+      const v = obj[k];
+      if (isPlain(v) && Object.keys(v).length) flatten(v, pre + k + ".", out);
+      else out[pre + k] = v === undefined ? null : v;
+    });
+    return out;
+  }
+  const wrapDoc = (ref) => ({
+    id: ref.id,
+    set: (d) => ref.set(d),
+    update: (d) => {
+      const f = flatten(d, "", {}), ks = Object.keys(f);
+      // Ordainketa bakarra markatzean, nork-nori gehitu (segurtasun-arauek egiaztatzen dute).
+      if (ks.length === 1 && ks[0].startsWith("ordainduak.")) { const [from, to] = ks[0].slice(11).split("__"); if (from && to) f.ordainduakAzkena = { from, to }; }
+      return ref.update(f);
+    },
+    delete: () => ref.delete(),
+    onSnapshot: (a, b) => ref.onSnapshot(a, b),
+  });
+  const db = fs && {
+    collection: (c) => { const col = fs.collection(c); return { doc: (id) => wrapDoc(id ? col.doc(id) : col.doc()), onSnapshot: (a, b) => col.onSnapshot(a, b) }; },
+    doc: (p) => wrapDoc(fs.doc(p)),
+  };
+
+  // ---- Audioak (Firebase Storage): adminak igo, denek entzun ----
+  let st = null;
+  try { st = fs && firebase.storage ? firebase.storage() : null; } catch (e) { console.warn("Storage:", e); }
+  window.sustraiStorage = st && {
+    upload: (path, file, onProg) => new Promise((res, rej) => {
+      const ref = st.ref(path);
+      const task = ref.put(file, { contentType: file.type || "audio/mpeg", cacheControl: "public,max-age=31536000" });
+      task.on("state_changed", (s) => onProg && s.totalBytes && onProg(s.bytesTransferred / s.totalBytes), rej, () => ref.getDownloadURL().then(res, rej));
+    }),
+    remove: (path) => st.ref(path).delete(),
+  };
+
+  // ---- PINak eta loturak ----
+  window.sustraiSetPin = (compId, pin) => fs.collection("pinak").doc(compId).set({ pin: String(pin) });
+  window.sustraiClaim = async (compId, pin) => {
+    const u = auth.currentUser; if (!u) throw new Error("no-user");
+    await fs.collection("loturak").doc(u.uid).set({ comp: compId, pin: String(pin), creado: new Date().toISOString() });
+    await fs.collection("componentes").doc(compId).update({ uid: u.uid });
+  };
+  // PINa kendu: PINa ezabatu, gailu guztiak deskonektatu eta "lotuta" marka kendu.
+  window.sustraiRevoke = async (compId) => {
+    await fs.collection("pinak").doc(compId).delete();
+    await window.sustraiUnlink(compId);
+    await fs.collection("componentes").doc(compId).update({ uid: null });
+  };
+  window.sustraiUnlink = async (compId) => {
+    const snap = await fs.collection("loturak").where("comp", "==", compId).get();
+    await Promise.all(snap.docs.map((d) => d.ref.delete()));
+  };
+
+  // ---- Kilometroak eta bidesariak: Google Routes API (aukerakoa, gakoa config.js-n) ----
+  const splitTray = (tray) => {
+    let pts = tray.split(/\s*[–—>→\/]\s*|\s+-\s+|\s+a\s+/).map((x) => x.trim()).filter(Boolean);
+    if (pts.length < 2) pts = tray.split("-").map((x) => x.trim()).filter(Boolean);
+    return pts;
+  };
+  // ---- Bidesarien taula ofiziala (Bidegi / Interbiak, arinak, 2026-01-01etik) ----
+  // Euskal Herriko ordainpeko autobideak, arinak / 1. klasea. Urtarrilero eguneratu (Iparraldea: otsailean):
+  // Bidegi/Interbiak (AP-8, AP-1, AP-636), Audenasa (AP-15), Bizkaia/Araba (AP-68), ASF-Vinci (A63).
+  // W = AP-8/AP-1 mendebaldea (Bilbo – Gasteiz – Donostia); E = AP-8 Donostia – Irun.
+  const TOLL_YEAR = 2026;
+  const WN = ["AO", "Amorebieta", "Iurreta", "Abadino", "Ermua", "Eibar", "BergaraIN", "BergaraHS", "Arrasate", "Eskoriatza", "Luko", "Etxabarri", "Elgoibar", "Itziar", "Zestoa", "Zarautz", "Donostia"];
+  const WROWS = {
+    AO: [null, 1.05, 2.8, 3.3, 4.6, 6.66, 8.23, 9.01, 9.66, 11.31, 15.14, 16.39, 7.56, 8.84, 9.74, 11.12, 13.81],
+    Iurreta: [2.8, 2.8, null, null, 1.75, 2.97, 4.54, 5.32, 5.97, 7.62, 11.45, 12.7, 3.87, 5.15, 6.05, 7.43, 10.12],
+    Abadino: [3.3, 3.3, null, null, 1.25, 2.44, 4.01, 4.79, 5.44, 7.09, 10.92, 12.17, 3.34, 4.62, 5.52, 6.9, 9.59],
+    Ermua: [4.6, 4.6, 1.75, 1.25, null, 1.22, 2.79, 3.57, 4.22, 5.87, 9.7, 10.95, 2.12, 3.4, 4.3, 5.68, 8.37],
+    Eibar: [6.66, 6.66, 2.97, 2.44, 1.22, null, 1.88, 2.66, 3.31, 4.96, 8.79, 10.04, 1.17, 2.47, 3.27, 4.75, 7.43],
+    BergaraIN: [8.23, 8.23, 4.54, 4.01, 2.79, 1.88, null, null, null, null, null, null, 2.58, 3.85, 4.57, 6.13, 8.71],
+    BergaraHS: [9.01, 9.01, 5.32, 4.79, 3.57, 2.66, null, null, 0.89, 2.45, 6.31, 7.56, 3.36, 4.63, 5.35, 6.91, 9.49],
+    Arrasate: [9.66, 9.66, 5.97, 5.44, 4.22, 3.31, null, 0.89, null, 1.71, 5.54, 6.79, 4.01, 5.28, 6.0, 7.56, 10.14],
+    Eskoriatza: [11.31, 11.31, 7.62, 7.09, 5.87, 4.96, null, 2.45, 1.71, null, 3.97, 5.22, 5.66, 6.93, 7.65, 9.21, 11.79],
+    Luko: [15.14, 15.14, 11.45, 10.92, 9.7, 8.79, null, 6.31, 5.54, 3.97, null, 1.5, 9.49, 10.76, 11.48, 13.04, 15.62],
+    Etxabarri: [16.39, 16.39, 12.7, 12.17, 10.95, 10.04, null, 7.56, 6.79, 5.22, 1.5, null, 10.74, 12.01, 12.73, 14.29, 16.87],
+    Elgoibar: [7.56, 7.56, 3.87, 3.34, 2.12, 1.17, 2.58, 3.36, 4.01, 5.66, 9.49, 10.74, null, 1.63, 2.35, 3.92, 6.41],
+    Itziar: [8.84, 8.84, 5.15, 4.62, 3.4, 2.47, 3.85, 4.63, 5.28, 6.93, 10.76, 12.01, 1.63, null, 1.17, 2.47, 5.17],
+    Zestoa: [9.74, 9.74, 6.05, 5.52, 4.3, 3.27, 4.57, 5.35, 6.0, 7.65, 11.48, 12.73, 2.35, 1.17, null, 1.74, 4.41],
+    // Zarautz – Donostia: taulan ez dago zuzenean; Zarautzeko sarrerako barrera 2,80 € (taldeak egiaztatua).
+    Zarautz: [11.12, 11.12, 7.43, 6.9, 5.68, 4.75, 6.13, 6.91, 7.56, 9.21, 13.04, 14.29, 3.92, 2.47, 1.74, null, 2.8],
+  };
+  const W = {};
+  WN.forEach((n) => { W[n] = {}; });
+  Object.entries(WROWS).forEach(([a, row]) => row.forEach((v, i) => { if (v != null) { W[a][WN[i]] = v; W[WN[i]][a] = v; } }));
+  W.Amorebieta.AO = W.AO.Amorebieta = 1.05;
+  const E = { Donostia: { Oiartzun: 1.61, Irun: 2.24, Behobia: 2.47 }, Oiartzun: { Irun: 2.24, Behobia: 2.47 }, Irun: { Behobia: 0.5 } };
+  // A63 Iparralde (ASF / Vinci, 1. klasea, 2026-02-01etik). Biriatou = Behobia (muga).
+  const F = { Biriatou: { SJL: 2.0, Biarritz: 3.2, Bayonne: 4.8, Ondres: 5.8, Capbreton: 6.8 }, SJL: { Biarritz: 1.2, Bayonne: 2.8, Ondres: 3.8, Capbreton: 4.8 },
+    Biarritz: { Bayonne: 1.2, Ondres: 2.2, Capbreton: 3.2 }, Bayonne: { Ondres: 1.0, Capbreton: 2.0 }, Ondres: { Capbreton: 1.0 } };
+  // Lerroko sareak: barrera bakoitzaren prezioa, ondoz ondoko sarbideen artean (batu egiten dira).
+  // AP-636 (Bidegi 2026). Antzuola–Bergara = 1,55 − 0,52 (kalkulatua).
+  const G = [["Beasain", "Ormaiztegi", 0.42], ["Ormaiztegi", "Zumarraga", 0.82], ["Zumarraga", "Antzuola", 0.52], ["Antzuola", "Bergara", 1.03]];
+  // AP-15 Nafarroa (Audenasa 2026): Sarasa, Oriz-Tiebas, Marcilla (enlace / tronco) barrerak.
+  const N = [["Irurtzun", "Pamplona", 2.65], ["Pamplona", "Tafalla", 4.55], ["Tafalla", "Marcilla", 3.45], ["Tafalla", "Tudela", 6.85]];
+  // AP-68 Euskadi, 2026-11-11tik (Bizkaia −20 %, Araba −70 %). Errioxa, Aragoi eta Nafarroako zatia doan.
+  const A = [["Bilbao", "Areta", 3.35], ["Areta", "Altube", 0.9], ["Altube", "Zambrana", 2.45]];
+  const mGet = (T, a, b) => (T[a] && T[a][b]) ?? (T[b] && T[b][a]);
+  const lineGet = (edges, a, b) => { // zuhaitza: bide bakarra
+    const adj = {}; edges.forEach(([x, y, v]) => { (adj[x] = adj[x] || []).push([y, v]); (adj[y] = adj[y] || []).push([x, v]); });
+    if (!adj[a] || !adj[b]) return undefined;
+    const seen = { [a]: 0 }, q = [a];
+    while (q.length) { const x = q.shift(); for (const [y, v] of adj[x]) if (!(y in seen)) { seen[y] = seen[x] + v; q.push(y); } }
+    return b in seen ? Math.round(seen[b] * 100) / 100 : undefined;
+  };
+  const SOUTH = new Set(["Arrasate", "Eskoriatza", "Luko", "Etxabarri"]);
+  const wGet = (a, b) => {
+    if (a === "Bergara") a = SOUTH.has(b) ? "BergaraHS" : "BergaraIN";
+    if (b === "Bergara") b = SOUTH.has(a) ? "BergaraHS" : "BergaraIN";
+    return W[a] ? W[a][b] : undefined;
+  };
+  const NET = {
+    W: (a, b) => wGet(a, b), E: (a, b) => mGet(E, a, b), F: (a, b) => mGet(F, a, b),
+    G: (a, b) => lineGet(G, a, b), N: (a, b) => lineGet(N, a, b), A: (a, b) => lineGet(A, a, b),
+  };
+  // Sareen arteko loturak (sarbide bera bi sareetan).
+  const GATES = [["W", "Donostia", "E", "Donostia"], ["E", "Behobia", "F", "Biriatou"], ["W", "Bergara", "G", "Bergara"], ["W", "AO", "A", "Bilbao"]];
+  // Sarbideen kokapena: Google-ren ibilbide errealetan ordainpeko tarteak hasi eta amaitzen diren lekuak.
+  const NODES = [["W:AO", 43.237, -2.885], ["W:Amorebieta", 43.220, -2.733], ["W:Iurreta", 43.174, -2.638], ["W:Abadino", 43.151, -2.611], ["W:Ermua", 43.189, -2.493], ["W:Eibar", 43.183, -2.472],
+    ["W:Bergara", 43.126, -2.423], ["W:Bergara", 43.107, -2.401], ["W:Arrasate", 43.066, -2.487], ["W:Arrasate", 43.074, -2.463], ["W:Eskoriatza", 43.017, -2.528], ["W:Luko", 42.935, -2.642], ["W:Etxabarri", 42.916, -2.710],
+    ["W:Elgoibar", 43.216, -2.413], ["W:Itziar", 43.276, -2.330], ["W:Zestoa", 43.255, -2.260], ["W:Zarautz", 43.285, -2.171], ["W:Donostia", 43.268, -2.018], ["W:Donostia", 43.281, -1.948], ["W:Donostia", 43.289, -2.022],
+    ["E:Oiartzun", 43.300, -1.860], ["E:Irun", 43.338, -1.789], ["E:Irun", 43.330, -1.803], ["E:Behobia", 43.339, -1.755],
+    ["F:SJL", 43.374, -1.682], ["F:Biarritz", 43.452, -1.556], ["F:Bayonne", 43.488, -1.449], ["F:Bayonne", 43.510, -1.460], ["F:Ondres", 43.565, -1.435], ["F:Capbreton", 43.631, -1.394],
+    ["G:Beasain", 43.046, -2.226], ["G:Ormaiztegi", 43.051, -2.261], ["G:Zumarraga", 43.080, -2.309], ["G:Antzuola", 43.095, -2.370],
+    ["N:Irurtzun", 42.901, -1.799], ["N:Pamplona", 42.837, -1.690], ["N:Pamplona", 42.757, -1.629], ["N:Tafalla", 42.563, -1.642], ["N:Tafalla", 42.512, -1.668], ["N:Marcilla", 42.334, -1.723], ["N:Tudela", 42.195, -1.675],
+    ["A:Bilbao", 43.235, -2.918], ["A:Areta", 43.158, -2.936], ["A:Altube", 42.964, -2.867], ["A:Zambrana", 42.660, -2.880]];
+  const NAMES = { AO: "Bilbo", Bilbao: "Bilbo", Abadino: "Abadiño", Etxabarri: "Etxabarri-Ibiña", Zestoa: "Zestoa-Zumaia", SJL: "Donibane Lohizune", Bayonne: "Baiona", Biarritz: "Biarritz", Pamplona: "Iruñea", Areta: "Areta (Laudio)" };
+  const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const nearNode = (ll, maxKm = 6) => { let best = null, d = 1e9; NODES.forEach((n) => { const k = kmBetween(ll, [n[1], n[2]]); if (k < d) { d = k; best = n[0]; } }); return d <= maxKm ? best : null; };
+  const tollPrice = (A1, B1) => { // "Sarea:Sarbidea" formatuan
+    if (!A1 || !B1) return undefined;
+    const [na, a] = A1.split(":"), [nb, b] = B1.split(":");
+    if (na === nb) return a === b ? 0 : NET[na](a, b);
+    // sareen arteko bidea (BFS) eta zatien batura
+    const q = [[na, a, 0]], seen = new Set([na]);
+    while (q.length) {
+      const [n, at, sum] = q.shift();
+      for (const [x, xa, y, ya] of GATES.flatMap((g) => [g, [g[2], g[3], g[0], g[1]]])) {
+        if (x !== n || seen.has(y)) continue;
+        const p = at === xa ? 0 : NET[n](at, xa); if (p === undefined) continue;
+        if (y === nb) { const p2 = ya === b ? 0 : NET[y](ya, b); if (p2 !== undefined) return Math.round((sum + p + p2) * 100) / 100; continue; }
+        seen.add(y); q.push([y, ya, sum + p]);
+      }
+    }
+    return undefined;
+  };
+  window.sustraiTollPrice = tollPrice;
+
+  if (CFG.googleMapsKey) {
+    window.sustraiRouteKm = async (tray, ap) => {
+      const pts = splitTray(tray);
+      if (pts.length < 2) return null;
+      const wp = (p) => ({ address: p });
+      const body = {
+        origin: wp(pts[0]), destination: wp(pts[pts.length - 1]),
+        intermediates: pts.slice(1, -1).map(wp),
+        travelMode: "DRIVE", routingPreference: "TRAFFIC_UNAWARE",
+        extraComputations: ["TOLLS"],
+        routeModifiers: { avoidTolls: !ap, vehicleInfo: { emissionType: "GASOLINE" } },
+        regionCode: "es", languageCode: "es", units: "METRIC",
+      };
+      const r = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Goog-Api-Key": CFG.googleMapsKey,
+          "X-Goog-FieldMask": "routes.distanceMeters,routes.description,routes.travelAdvisory.tollInfo,routes.legs.steps.distanceMeters,routes.legs.steps.navigationInstruction.instructions,routes.legs.steps.startLocation,routes.legs.steps.endLocation" },
+        body: JSON.stringify(body),
+      });
+      if (!r.ok) { let m = ""; try { m = (await r.json()).error.message; } catch (e) {} console.error("Google Routes:", r.status, m); throw new Error("routes " + r.status); }
+      const j = await r.json();
+      const rt = j.routes && j.routes[0];
+      if (!rt || !rt.distanceMeters) return null;
+      const ti = rt.travelAdvisory && rt.travelAdvisory.tollInfo;
+      // Google-k ez du Espainiako bidesarien preziorik ematen, baina ordainpeko tarteak markatzen ditu
+      // ("Carretera con peajes"). Tarte bakoitzaren sarrera eta irteera ezagututa, taula ofizialeko prezioa;
+      // taulan ez badago (AP-15, AP-68…), km-ak × €/km (config.js: bidesariaKm).
+      const rate = Number(CFG.bidesariaKm) > 0 ? Number(CFG.bidesariaKm) : 0.14;
+      const LL = (l) => l && l.latLng ? [l.latLng.latitude, l.latLng.longitude] : null;
+      const runs = []; let cur = null;
+      (rt.legs || []).forEach((lg) => (lg.steps || []).forEach((st) => {
+        const t = (st.navigationInstruction && st.navigationInstruction.instructions) || "";
+        if (/peaje/i.test(t)) { if (!cur) { cur = { from: LL(st.startLocation), m: 0 }; runs.push(cur); } cur.to = LL(st.endLocation); cur.m += st.distanceMeters || 0; }
+        else if ((st.distanceMeters || 0) > 1500) cur = null; // zati libre luze batek tartea mozten du
+      }));
+      let tollKm = 0, peajes = 0; const parts = [];
+      runs.forEach((r) => {
+        const km = r.m / 1000; tollKm += km;
+        let a = r.from && nearNode(r.from), b = r.to && nearNode(r.to);
+        // AP-68: Zambranatik hegoaldera doan da 2026-11-11tik (Google-k oraindik ordainpekotzat markatzen du).
+        if (a && a.startsWith("A:") && !b && r.to && r.to[0] < 42.7) b = "A:Zambrana";
+        if (b && b.startsWith("A:") && !a && r.from && r.from[0] < 42.7) a = "A:Zambrana";
+        if (!b && a && a.startsWith("N:") && r.to && r.to[0] < 42.2) b = "N:Tudela";
+        const p = a && b ? tollPrice(a, b) : undefined;
+        const nm = (n) => { const k = n.split(":")[1]; return NAMES[k] || k; };
+        if (p !== undefined) { if (p > 0) parts.push(`${nm(a)} → ${nm(b)} ${p.toFixed(2).replace(".", ",")} € (tarifa ${TOLL_YEAR})`); peajes += p; }
+        else if (km >= 0.5) { const e = Math.round(km * rate * 100) / 100; parts.push(`${String(Math.round(km * 10) / 10).replace(".", ",")} km ordainpeko × ${String(rate).replace(".", ",")} € (estimazioa)`); peajes += e; }
+      });
+      tollKm = Math.round(tollKm * 10) / 10; peajes = Math.round(peajes * 100) / 100;
+      if (!ap) peajes = 0;
+      else if (ti && ti.estimatedPrice && ti.estimatedPrice.length) {
+        const eur = ti.estimatedPrice.find((x) => x.currencyCode === "EUR") || ti.estimatedPrice[0];
+        peajes = Math.round((Number(eur.units || 0) + Number(eur.nanos || 0) / 1e9) * 100) / 100; parts.length = 0;
+      }
+      const kalkulua = ap ? parts.join(" + ") : "";
+      return { km: Math.round(rt.distanceMeters / 100) / 10, ruta: (rt.description || (ap ? "ibilbide azkarrena" : "bidesaririk gabeko ibilbidea")) + (kalkulua ? ` — ${kalkulua}` : ""), peaje: !!ap, peajes, tollKm, exacto: ap && parts.length > 0 && parts.every((x) => /tarifa/.test(x)), fuente: "Google Maps" };
+    };
+  }
+
+  // ---- Kilometroak: OpenRouteService (aukerakoa, gakoa config.js-n) ----
+  if (CFG.openRouteServiceKey && !CFG.googleMapsKey) {
+    const K = CFG.openRouteServiceKey;
+    const geocode = async (name) => {
+      const u = `https://api.openrouteservice.org/geocode/search?api_key=${encodeURIComponent(K)}&text=${encodeURIComponent(name)}&boundary.country=ES,FR&focus.point.lon=-2.0&focus.point.lat=43.1&size=1`;
+      const r = await fetch(u); if (!r.ok) throw new Error("geocode " + r.status);
+      const j = await r.json(); const f = j.features && j.features[0];
+      if (!f) throw new Error("not found: " + name);
+      return f.geometry.coordinates;
+    };
+    window.sustraiRouteKm = async (tray, ap) => {
+      let pts = tray.split(/\s*[–—>→\/]\s*|\s+-\s+|\s+a\s+/).map((x) => x.trim()).filter(Boolean);
+      if (pts.length < 2) pts = tray.split("-").map((x) => x.trim()).filter(Boolean);
+      if (pts.length < 2) return null;
+      const coords = [];
+      for (const p of pts) coords.push(await geocode(p));
+      const body = { coordinates: coords, preference: ap ? "fastest" : "shortest", extra_info: ["tollways"] };
+      if (!ap) body.options = { avoid_features: ["tollways"] };
+      const r = await fetch("https://api.openrouteservice.org/v2/directions/driving-car", { method: "POST", headers: { Authorization: K, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error("directions " + r.status);
+      const j = await r.json();
+      const r0 = j.routes && j.routes[0];
+      const m = r0 && r0.summary && r0.summary.distance;
+      if (!m) return null;
+      // Bidesaria: ibilbideko ordainpeko km-ak × €/km (config.js-n aldatu daiteke).
+      const tw = (r0.extras && r0.extras.tollways && r0.extras.tollways.summary) || [];
+      const tollM = tw.filter((x) => x.value === 1).reduce((s, x) => s + (x.distance || 0), 0);
+      const tollKm = Math.round(tollM / 100) / 10;
+      const rate = Number(CFG.bidesariaKm) > 0 ? Number(CFG.bidesariaKm) : 0.12;
+      const peajes = ap ? Math.round(tollKm * rate * 100) / 100 : 0;
+      return { km: Math.round(m / 100) / 10, ruta: ap ? (tollKm ? `ibilbide azkarrena (${String(tollKm).replace(".", ",")} km autobidean)` : "ibilbide azkarrena, bidesaririk gabe") : "ibilbide laburrena, bidesaririk gabe", peaje: !!ap, peajes, tollKm, fuente: "OpenRouteService" };
+    };
+  }
+
+  // ---- Deskargak ----
+  const downloads = {
+    save: async ({ filename, data }) => {
+      const blob = data instanceof Blob ? data : new Blob([data]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename || "fitxategia";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return { status: "saved" };
+    },
+  };
+
+  // ---- window.__sapi.use ----
+  window.__sapi = {
+    use: async (name) => {
+      if (initError) return null;
+      const u = await authReady;
+      if (!u) return null;
+      if (name === "db") return db;
+      if (name === "downloads") return downloads;
+      if (name === "user") {
+        const admin = isAdminUser(u);
+        if (admin && !window.sustraiPinIds) {
+          window.sustraiPinIds = new Set();
+          fs.collection("pinak").onSnapshot((snap) => { window.sustraiPinIds = new Set(snap.docs.map((d) => d.id)); window.dispatchEvent(new Event("sustrai-pins")); }, () => {});
+        }
+        if (!admin && window.sustraiMyComp === undefined) {
+          window.sustraiMyComp = null;
+          try {
+            const l = await fs.collection("loturak").doc(u.uid).get();
+            if (l.exists) {
+              // PINa kendu edo aldatu bada, arauek irakurtzea ukatzen dute: berriro "Nor zara?" erakutsi.
+              try { await fs.collection("ajustes").doc("general").get(); window.sustraiMyComp = l.data().comp || null; }
+              catch (e) { window.sustraiMyComp = null; }
+            }
+          } catch (e) {}
+        }
+        return {
+          isOwner: async () => admin,
+          canEdit: async () => admin,
+          can: async () => true,
+          me: async () => ({ id: u.uid, email: u.isAnonymous ? null : u.email }),
+        };
+      }
+      return null;
+    },
+  };
+
+  // ---- Admin barra txikia (saioa, babeskopia, inportazioa) ----
+  const COLS = ["componentes", "bolos", "viajes", "rutas", "materiala", "abestiak", "setlistak", "ajustes", "bezeroak"];
+  async function collectAll() {
+    const out = {};
+    for (const c of COLS) {
+      try { const snap = await fs.collection(c).get(); out[c] = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); }
+      catch (e) { if (c === "bezeroak") out[c] = []; else throw e; } // arau berriak oraindik argitaratu gabe badaude
+    }
+    return out;
+  }
+  // ---- Babeskopia automatikoa: astean behin, Firebase barruan (azken 8ak gordetzen dira) ----
+  const BK_COL = "babeskopiak", BK_KEEP = 8, BK_DAYS = 7;
+  const dayStr = (d) => { const x = d || new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+  async function listBackups() { const snap = await fs.collection(BK_COL).get(); return snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => String(b.id).localeCompare(String(a.id))); }
+  async function makeBackup(force) {
+    const list = await listBackups();
+    const last = list[0];
+    if (!force && last && Date.now() - Date.parse(last.id + "T12:00:00") < BK_DAYS * 864e5) return null;
+    const out = await collectAll();
+    const json = JSON.stringify(out);
+    if (json.length > 900000) { console.warn("Babeskopia handiegia Firebase-n gordetzeko:", json.length); return null; }
+    const id = dayStr(), n = COLS.reduce((s, c) => s + out[c].length, 0);
+    await fs.collection(BK_COL).doc(id).set({ noiz: new Date().toISOString(), json, n, tamaina: json.length, auto: !force });
+    const all = await listBackups();
+    for (const old of all.slice(BK_KEEP)) await fs.collection(BK_COL).doc(old.id).delete();
+    return id;
+  }
+  async function backup() {
+    const out = await collectAll();
+    const d = new Date().toISOString().slice(0, 10);
+    downloads.save({ filename: `erai-babeskopia-${d}.json`, data: new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }) });
+  }
+  async function importJson(file) { return importData(JSON.parse(await file.text())); }
+  async function importData(data) {
+    let n = 0, batch = fs.batch(), inBatch = 0;
+    for (const c of COLS) {
+      for (const doc of data[c] || []) {
+        const { id, ...rest } = doc; if (!id) continue;
+        delete rest.uid; delete rest.email;
+        batch.set(fs.collection(c).doc(id), rest); n++; inBatch++;
+        if (inBatch >= 400) { await batch.commit(); batch = fs.batch(); inBatch = 0; }
+      }
+    }
+    if (inBatch) await batch.commit();
+    return n;
+  }
+  function backupsPanel() {
+    const old = document.getElementById("bk-panel"); if (old) old.remove();
+    const w = document.createElement("div"); w.id = "bk-panel";
+    w.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px";
+    w.innerHTML = `<div style="background:var(--surface,#fff);color:var(--ink,#111);border-radius:14px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:18px;font:14px var(--font-body,sans-serif);box-shadow:0 10px 40px rgba(0,0,0,.3)">
+      <h2 style="margin:0 0 4px">Babeskopiak</h2>
+      <p style="margin:0 0 12px;color:var(--muted,#666)">Astean behin bere kabuz egiten da, zu (admina) sartzean. Azken ${BK_KEEP}ak gordetzen dira Firebase-n.</p>
+      <div id="bk-list">Kargatzen…</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button type="button" class="btn" data-bk="now">Orain egin</button><button type="button" class="btn primary" data-bk="close">Itxi</button></div></div>`;
+    document.body.appendChild(w);
+    const fill = async () => {
+      const box = w.querySelector("#bk-list");
+      try {
+        const list = await listBackups();
+        box.innerHTML = list.length ? list.map((b) => `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line,#ddd);flex-wrap:wrap">
+          <div><strong>${b.id}</strong><div style="color:var(--muted,#666);font-size:12px">${b.n || "?"} dokumentu · ${Math.round((b.tamaina || 0) / 1024)} KB${b.auto ? " · automatikoa" : ""}</div></div>
+          <div style="display:flex;gap:6px"><button type="button" class="btn small" data-bk="dl" data-id="${b.id}">Deskargatu</button><button type="button" class="btn small" data-bk="restore" data-id="${b.id}">Leheneratu</button></div></div>`).join("") : "Oraindik ez dago babeskopiarik.";
+        w._list = list;
+      } catch (e) { box.textContent = "Ezin izan dira kargatu: " + (e.code || e.message); }
+    };
+    w.addEventListener("click", async (e) => {
+      if (e.target === w) return w.remove();
+      const b = e.target.closest("[data-bk]"); if (!b) return;
+      const k = b.dataset.bk, item = (w._list || []).find((x) => x.id === b.dataset.id);
+      if (k === "close") return w.remove();
+      if (k === "now") { b.disabled = true; try { await makeBackup(true); await fill(); } catch (er) { alert("Errorea: " + (er.code || er.message)); } b.disabled = false; return; }
+      if (k === "dl" && item) return downloads.save({ filename: `erai-babeskopia-${item.id}.json`, data: new Blob([JSON.stringify(JSON.parse(item.json), null, 2)], { type: "application/json" }) });
+      if (k === "restore" && item) {
+        if (!confirm(`${item.id}-ko babeskopia leheneratu? Data horretako dokumentuak berriro idatziko dira (geroztik sortutakoak ez dira ezabatzen).`)) return;
+        try { const n = await importData(JSON.parse(item.json)); alert(n + " dokumentu leheneratuta ✓"); location.reload(); } catch (er) { alert("Errorea: " + (er.code || er.message)); }
+      }
+    });
+    fill();
+  }
+  function bar() {
+    const b = document.createElement("div"); b.id = "sustrai-bar";
+    b.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:15;font:12px var(--font-body,sans-serif);display:flex;gap:10px;align-items:center;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:8px;padding:5px 9px;opacity:.85";
+    const link = (txt, fn) => { const a = document.createElement("button"); a.type = "button"; a.textContent = txt; a.style.cssText = "border:0;background:none;color:var(--accent,#d0191c);cursor:pointer;padding:0;font:inherit;text-decoration:underline"; a.onclick = fn; return a; };
+    authReady.then((u) => {
+      if (isAdminUser(u)) {
+        const lab = document.createElement("span"); lab.textContent = "★ Admin"; lab.style.color = "var(--muted,#666)";
+        const file = document.createElement("input"); file.type = "file"; file.accept = "application/json,.json"; file.style.display = "none";
+        file.onchange = async () => {
+          if (!file.files[0]) return;
+          if (!confirm("Fitxategiko datuak datu-basera kopiatuko dira (id bera duten dokumentuak ordezkatuz). Jarraitu?")) return;
+          try { const n = await importJson(file.files[0]); alert(n + " dokumentu inportatuta ✓"); location.reload(); } catch (e) { alert("Errorea inportatzean: " + (e.message || e)); }
+        };
+        b.append(lab, link("Babeskopia", () => backup().catch((e) => alert("Errorea: " + e.message))), link("Babeskopiak", backupsPanel), link("Inportatu", () => file.click()), link("Irten", () => auth.signOut().then(() => location.reload())), file);
+      } else {
+        b.append(link("Admin sarrera", async () => {
+          const p = new firebase.auth.GoogleAuthProvider();
+          try { await auth.signInWithPopup(p); location.reload(); }
+          catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) auth.signInWithRedirect(p); else if (e && e.code !== "auth/popup-closed-by-user") alert("Ezin izan da saioa hasi: " + (e.message || e)); }
+        }));
+      }
+      if (u && !u.isAnonymous && !isAdminUser(u)) {
+        const w = document.createElement("span"); w.textContent = u.email + " ez da admina"; w.style.color = "var(--bad,#b3141a)";
+        b.append(w, link("Irten", () => auth.signOut().then(() => location.reload())));
+      }
+    });
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+  authReady.then((u) => { if (isAdminUser(u)) setTimeout(() => makeBackup(false).then((id) => { if (id) console.log("Babeskopia automatikoa:", id); }).catch((e) => console.warn("Babeskopia automatikoa:", e)), 5000); });
+})();
+</script>
 </head>
 <body>
 <header class="top">
@@ -727,7 +1184,10 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   }
   const payKey = (x) => x.from + "__" + x.to;
   // Erritmoa setlistetik aldatzeko baimena: admina bakarrik.
-  const canKonp = () => state.canWrite && !state.limited;
+  // Uneko kidea (kide moduan sartuta badago)
+  const myCompDoc = () => { const mc = window.sustraiMyComp || null; return state.componentes.find((x) => (mc && x.id === mc) || (state.myId && x.uid === state.myId)) || null; };
+  // Erritmoa eta tenpoa: admina, edo "Erritmoa eta tenpoa aldatu ditzake?" markatuta duen kidea.
+  const canKonp = () => !!state.db && ((state.canWrite && !state.limited) || !!(myCompDoc() || {}).tenpoEditorea);
   const myComp = () => { if (window.sustraiMyComp && state.componentes.some((c) => c.id === window.sustraiMyComp)) return window.sustraiMyComp; if (!state.myEmail && !state.myId) return null; const c = state.componentes.find((c) => (state.myEmail && String(c.email || "").trim().toLowerCase() === state.myEmail) || (state.myId && c.uid === state.myId)); return c ? c.id : null; };
   const canPay = (x) => state.canWrite && (!state.limited || (myComp() && (x.from === myComp() || x.to === myComp())));
   function boloPagos(b, l) {
@@ -1389,7 +1849,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
       catch (e) { if (e && e.name === "AbortError") return; }
       location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return;
     }
-    try { const dl = await window.claude.use("downloads"); if (dl) { await dl.save({ filename: file, data: blob }); toast("Deskargatuta: ireki fitxategia egutegian gehitzeko"); return; } } catch (e) {}
+    try { const dl = await window.__sapi.use("downloads"); if (dl) { await dl.save({ filename: file, data: blob }); toast("Deskargatuta: ireki fitxategia egutegian gehitzeko"); return; } } catch (e) {}
     const u = URL.createObjectURL(blob), aEl = document.createElement("a"); aEl.href = u; aEl.download = file; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
   const gcalUrl = (b) => { const ev = boloEvents(b); if (!ev.length) return ""; const e = ev[0];
@@ -1440,7 +1900,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("li[data-fitxa]")) { e.preventDefault(); openFitxa(e.target.dataset.fitxa); } });
 
   // ================= LETRAK ETA AKORDEAK =================
-  const hasLetra = (a) => !!(a && (String(a.letra || "").trim() || String(a.esteka || "").trim()));
+  const hasLetra = (a) => !!(a && (String(a.letra || "").trim() || String(a.letraFormatua || "").trim() || String(a.esteka || "").trim()));
   const safeUrl = (u) => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
   // "[G]Kantu[C]aren lerroa" → akordeak letraren gainean (letra-tipo monoespazioarekin).
   function letraHtml(txt, tr) {
@@ -1465,19 +1925,96 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   // Letra larriak beti erroak dira (Ebmaj7, Gsus4…); letra xehea ("c" = Do minorra) hitz baten hasiera ez bada bakarrik.
   const trChord = (ch, n) => !n ? ch : String(ch).replace(/(^|[\s/\-(])(?:([A-G])([#b]?)|([a-g])([#b]?)(?![a-z]))/g, (all, pre, L, accL, l, acc) => pre + (L ? trNote(L + accL, n) : trNote(l + acc, n)));
   const trTxt = (n) => n === 0 ? "" : (n > 0 ? "+" : "−") + Math.abs(n);
+  // ---- Letra formatuarekin (lodia, azpimarra, koloreak, letra-tipoa…) ----
+  const LT_FONTS = [["", "Berezkoa (monoespazioa)"], ["var(--font-body)", "Arrunta"], ["var(--font-display)", "Estua (Archivo)"], ["Georgia, serif", "Serif"], ["Arial, Helvetica, sans-serif", "Arial"], ["\"Courier New\", monospace", "Courier"]];
+  const LT_SZ = { "1": ".7em", "2": ".85em", "3": "1em", "4": "1.2em", "5": "1.5em", "6": "2em", "7": "2.5em", "x-small": ".7em", "small": ".85em", "medium": "1em", "large": "1.2em", "x-large": "1.5em", "xx-large": "2em", "xxx-large": "2.5em" };
+  const cssColor = (v) => { v = String(v || "").trim(); return /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|[a-z]{3,20})$/i.test(v) ? v : ""; };
+  function sanitizeLetra(html) {
+    const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html");
+    const out = document.createElement("div");
+    const walk = (src, dst) => {
+      src.childNodes.forEach((n) => {
+        if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName.toLowerCase();
+        if (tag === "br") { dst.appendChild(document.createElement("br")); return; }
+        if (["script", "style", "iframe", "object", "img", "svg", "math", "video", "audio", "link", "meta"].includes(tag)) return;
+        const block = ["div", "p", "li", "h1", "h2", "h3", "h4", "blockquote"].includes(tag);
+        const st = [];
+        const add = (k, v) => { if (v) st.push(k + ":" + v); };
+        const s = n.style || {};
+        if (tag === "b" || tag === "strong" || /^(bold|[6-9]00)$/.test(s.fontWeight || "")) add("font-weight", "700");
+        if (tag === "i" || tag === "em" || s.fontStyle === "italic") add("font-style", "italic");
+        const td = (s.textDecorationLine || s.textDecoration || "");
+        if (tag === "u" || /underline/.test(td)) add("text-decoration", /line-through/.test(td) || tag === "s" || tag === "strike" ? "underline line-through" : "underline");
+        else if (tag === "s" || tag === "strike" || /line-through/.test(td)) add("text-decoration", "line-through");
+        add("color", cssColor(s.color || (tag === "font" && n.getAttribute("color"))));
+        add("background-color", cssColor(s.backgroundColor));
+        const ff = s.fontFamily || (tag === "font" && n.getAttribute("face")) || "";
+        if (ff && /^[\w\s",\-().]+$/.test(ff) && ff.length < 80) add("font-family", ff.replace(/"/g, "'"));
+        const fz = String(s.fontSize || (tag === "font" && n.getAttribute("size")) || "").trim();
+        if (fz) add("font-size", LT_SZ[fz] || (/^\d+(\.\d+)?em$/.test(fz) ? fz : ""));
+        if (/^(center|right)$/.test(s.textAlign || "")) add("text-align", s.textAlign);
+        const el = document.createElement(block ? "div" : "span");
+        if (st.length) el.setAttribute("style", st.join(";"));
+        walk(n, el);
+        if (!block && !st.length) { while (el.firstChild) dst.appendChild(el.firstChild); }
+        else dst.appendChild(el);
+      });
+    };
+    walk(doc.body.firstChild || doc.body, out);
+    return out.innerHTML.length > 200000 ? out.innerHTML.slice(0, 200000) : out.innerHTML;
+  }
+  const plainToRich = (txt) => String(txt || "").replace(/\r/g, "").split("\n").map((l) => `<div>${esc(l) || "<br>"}</div>`).join("");
+  // Formatudun letra: akordeak [kortxete] artean badaude, horiek ere transposatzen dira.
+  function letraRichHtml(html, tr) {
+    const box = document.createElement("div"); box.innerHTML = sanitizeLetra(html);
+    if (tr) { const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/\[([^\]\n]{1,12})\]/g, (all, c) => "[" + trChord(c, tr) + "]"); }
+    return `<div class="lt-rich">${box.innerHTML}</div>`;
+  }
+  const hasRich = (a) => !!(a && String(a.letraFormatua || "").trim());
+  // Letrak editatzeko baimena: admina, edo "Letrak editatu ditzake?" markatuta duen kidea.
+  function canEditLetra() {
+    if (!state.db) return false;
+    if (state.canWrite && !state.limited) return true;
+    return !!(myCompDoc() || {}).letraEditorea;
+  }
   let LT_TR = {}; try { LT_TR = JSON.parse(localStorage.getItem("sustrai-lt-tr") || "{}") || {}; } catch (e) {}
   let LT_SIZE = 18; try { LT_SIZE = Number(localStorage.getItem("sustrai-lt-size")) || 18; } catch (e) {}
-  function openLetra(id) {
-    const a = abestia(id); if (!a) return;
+  function openLetra(id, startEdit) {
+    let a = abestia(id); if (!a) return;
+    const canEd = canEditLetra();
     closeLetra();
     const el = document.createElement("div"); el.id = "letra-panel"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Letra: " + (a.izena || ""));
     const url = safeUrl(a.esteka);
     el.innerHTML = `<div class="lt-top"><button type="button" class="sm-x" data-lt="close" aria-label="Itxi">✕</button>
         <div class="lt-title"><strong>${esc(a.izena || "")}</strong><span class="lt-meta"></span></div>
-        <div class="lt-size"><button type="button" data-lt="-" aria-label="Letra txikiagoa">A−</button><button type="button" data-lt="+" aria-label="Letra handiagoa">A+</button></div></div>
+        <div class="lt-size">${canEd ? `<button type="button" class="lt-edit-btn" data-lt="edit" aria-label="Letra editatu">✏️ Editatu</button>` : ""}<button type="button" data-lt="-" aria-label="Letra txikiagoa">A−</button><button type="button" data-lt="+" aria-label="Letra handiagoa">A+</button></div></div>
+      <div class="lt-tools" role="toolbar" aria-label="Formatua">
+        <button type="button" data-cmd="bold" title="Lodia" aria-label="Lodia"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Etzana" aria-label="Etzana"><i>I</i></button>
+        <button type="button" data-cmd="underline" title="Azpimarratua" aria-label="Azpimarratua"><u>U</u></button>
+        <button type="button" data-cmd="strikeThrough" title="Marratua" aria-label="Marratua"><s>S</s></button>
+        <span class="sep"></span>
+        <select data-cmd-sel="fontName" aria-label="Letra-tipoa"><option value="">Letra-tipoa</option>${LT_FONTS.map(([v, l]) => `<option value="${esc(v || "ui-monospace, 'SF Mono', Menlo, Consolas, monospace")}">${esc(l)}</option>`).join("")}</select>
+        <select data-cmd-sel="fontSize" aria-label="Tamaina"><option value="">Tamaina</option><option value="2">Txikia</option><option value="3">Arrunta</option><option value="4">Handia</option><option value="5">Oso handia</option><option value="6">Erraldoia</option></select>
+        <span class="sep"></span>
+        <span class="lt-lab">Kolorea</span>
+        ${["#ffffff", "#ff3b3b", "#ffd60a", "#5fcf8a", "#4cc9f0", "#ff9f1c", "#c77dff", "#9a9a9a"].map((c) => `<button type="button" class="sw" data-color="${c}" style="background:${c}" title="${c}" aria-label="Kolorea ${c}"></button>`).join("")}
+        <input type="color" data-color-pick value="#ff3b3b" aria-label="Beste kolore bat">
+        <span class="sep"></span>
+        <span class="lt-lab">Nabarmendu</span>
+        ${["#ffd60a", "#5fcf8a", "#4cc9f0", "#ff3b3b"].map((c) => `<button type="button" class="sw hl" data-hl="${c}" style="background:${c}" title="Nabarmendu" aria-label="Nabarmendu ${c}"></button>`).join("")}
+        <button type="button" data-hl="transparent" title="Nabarmentzea kendu" aria-label="Nabarmentzea kendu">⌀</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="removeFormat" title="Hautatutakoaren formatua kendu" aria-label="Formatua kendu">Tx</button>
+        <button type="button" data-cmd="undo" title="Desegin" aria-label="Desegin">↶</button>
+        <button type="button" data-cmd="redo" title="Berregin" aria-label="Berregin">↷</button>
+      </div>
       <div class="lt-tr" role="group" aria-label="Transposatu"><span class="lt-tr-lab">Tonua</span><button type="button" data-lt="tr-" aria-label="Erdi-tonu bat behera">♭ −½</button><output class="lt-tr-val num" aria-live="polite"></output><button type="button" data-lt="tr+" aria-label="Erdi-tonu bat gora">♯ +½</button><button type="button" data-lt="tr0" class="lt-tr-reset">Jatorrizkoa</button><span class="lt-tr-note"></span></div>
       <div class="lt-body" style="font-size:${LT_SIZE}px"></div>
-      ${url ? `<div class="lt-bottom"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">📄 Akordeak ireki (esteka)</a></div>` : ""}`;
+      ${url ? `<div class="lt-bottom"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">📄 Akordeak ireki (esteka)</a></div>` : ""}
+      <div class="lt-editbar">${hasRich(a) ? `<button type="button" class="btn" data-lt="plain" title="Formatu guztia kendu eta testu hutsa utzi">Formatu gabe</button>` : ""}<button type="button" class="btn" data-lt="cancel">Utzi</button><button type="button" class="btn primary" data-lt="save">Gorde</button></div>`;
     document.body.appendChild(el); document.body.classList.add("sm-on");
     const hasCh = /\[[^\]\n]{1,12}\]/.test(String(a.letra || ""));
     const paint = () => {
@@ -1486,21 +2023,68 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
       el.querySelector(".lt-tr-val").textContent = n ? trTxt(n) : "0";
       el.querySelector(".lt-tr-reset").hidden = !n;
       el.querySelector(".lt-tr-note").textContent = hasCh || !String(a.letra || "").trim() ? "" : "Akordeak [kortxete] artean idatziz gero, horiek ere aldatzen dira";
-      el.querySelector(".lt-body").innerHTML = String(a.letra || "").trim() ? letraHtml(a.letra, n) : `<p class="lt-empty">Abesti honek ez du letrarik idatzita.</p>`;
+      if (editing) return;
+      el.querySelector(".lt-body").innerHTML = hasRich(a) ? letraRichHtml(a.letraFormatua, n) : String(a.letra || "").trim() ? letraHtml(a.letra, n) : `<p class="lt-empty">Abesti honek ez du letrarik idatzita.${canEd ? " Sakatu ✏️ Editatu idazteko." : ""}</p>`;
     };
+    let editing = false;
+    const body = el.querySelector(".lt-body");
+    const exec = (cmd, val) => { body.focus(); try { document.execCommand("styleWithCSS", false, true); } catch (er) {} document.execCommand(cmd, false, val); };
+    // Hautapena gorde: kolore-hautatzaileak eta zerrendak fokua kentzen dute.
+    let savedRange = null;
+    const keepSel = () => { const s = window.getSelection(); if (s.rangeCount && body.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange(); };
+    const restoreSel = () => { if (!savedRange) return; const s = window.getSelection(); s.removeAllRanges(); s.addRange(savedRange); };
+    document.addEventListener("selectionchange", keepSel);
+    const startEditing = () => {
+      editing = true; el.classList.add("editing");
+      body.innerHTML = hasRich(a) ? sanitizeLetra(a.letraFormatua) : plainToRich(a.letra);
+      body.contentEditable = "true"; body.spellcheck = false;
+      try { document.execCommand("defaultParagraphSeparator", false, "div"); } catch (er) {}
+      body.focus();
+    };
+    const stopEditing = () => { editing = false; el.classList.remove("editing"); body.contentEditable = "false"; body.removeAttribute("contenteditable"); paint(); };
+    el._cleanup = () => document.removeEventListener("selectionchange", keepSel);
     paint();
+    // Tresna-barra: botoiek ez dezatela hautapena galdu
+    el.querySelector(".lt-tools").addEventListener("mousedown", (e) => { if (e.target.closest("button")) e.preventDefault(); });
+    el.querySelector(".lt-tools").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      restoreSel();
+      if (b.dataset.cmd) exec(b.dataset.cmd);
+      else if (b.dataset.color) exec("foreColor", b.dataset.color);
+      else if (b.dataset.hl) { exec("hiliteColor", b.dataset.hl); if (b.dataset.hl !== "transparent") exec("foreColor", "#111111"); }
+    });
+    el.querySelector(".lt-tools").addEventListener("change", (e) => {
+      const t = e.target; restoreSel();
+      if (t.matches("[data-color-pick]")) exec("foreColor", t.value);
+      else if (t.dataset.cmdSel && t.value) { exec(t.dataset.cmdSel, t.value); t.value = ""; }
+    });
+    const saveLetra = async (plainOnly) => {
+      const html = plainOnly ? "" : sanitizeLetra(body.innerHTML);
+      const plain = plainOnly ? String(a.letra || "") : String(body.innerText || "").replace(/\u00a0/g, " ").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+      const btn = el.querySelector('[data-lt="save"]'); if (btn) { btn.disabled = true; btn.textContent = "Gordetzen…"; }
+      try {
+        await state.db.collection("abestiak").doc(a.id).update({ letraFormatua: html || null, letra: plain, actualizado: new Date().toISOString() });
+        a = Object.assign({}, a, { letraFormatua: html || null, letra: plain });
+        stopEditing(); toast(plainOnly ? "Formatua kenduta" : "Letra gordeta");
+      } catch (er) { if (btn) { btn.disabled = false; btn.textContent = "Gorde"; } handleWriteError(er); }
+    };
     el.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lt]"); if (!b) return;
-      if (b.dataset.lt === "close") return closeLetra();
+      if (b.dataset.lt === "close") { if (editing && !confirm("Aldaketak gorde gabe itxi?")) return; return closeLetra(); }
+      if (b.dataset.lt === "edit") return startEditing();
+      if (b.dataset.lt === "cancel") return stopEditing();
+      if (b.dataset.lt === "save") return saveLetra(false);
+      if (b.dataset.lt === "plain") { if (confirm("Kolore eta letra-tipo guztiak kendu eta testu hutsa utzi?")) saveLetra(true); return; }
       if (/^tr/.test(b.dataset.lt)) { let n = LT_TR[a.id] || 0; n = b.dataset.lt === "tr0" ? 0 : n + (b.dataset.lt === "tr+" ? 1 : -1); if (n > 6) n -= 12; if (n < -6) n += 12; if (n) LT_TR[a.id] = n; else delete LT_TR[a.id]; try { localStorage.setItem("sustrai-lt-tr", JSON.stringify(LT_TR)); } catch (er) {} return paint(); }
       LT_SIZE = Math.max(12, Math.min(40, LT_SIZE + (b.dataset.lt === "+" ? 2 : -2))); try { localStorage.setItem("sustrai-lt-size", LT_SIZE); } catch (er) {}
       el.querySelector(".lt-body").style.fontSize = LT_SIZE + "px";
     });
+    if (startEdit && canEd) startEditing();
   }
-  function closeLetra() { const el = document.getElementById("letra-panel"); if (el) el.remove(); if (!SM.el) document.body.classList.remove("sm-on"); }
+  function closeLetra() { const el = document.getElementById("letra-panel"); if (el && el._cleanup) el._cleanup(); if (el) el.remove(); if (!SM.el) document.body.classList.remove("sm-on"); }
   const letraBtn = (a, big, pill) => hasLetra(a) ? `<button type="button" class="${big ? "sm-letra" : pill ? "lt-pill" : "lt-btn"}" data-letra="${esc(a.id)}" title="Letra eta akordeak" aria-label="Letra eta akordeak: ${esc(a.izena || "")}">${big || pill ? "📄 Letra" : "📄"}</button>` : "";
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-letra]"); if (!b) return; e.preventDefault(); e.stopPropagation(); openLetra(b.dataset.letra); }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("letra-panel")) { e.preventDefault(); e.stopImmediatePropagation(); closeLetra(); } }, true);
+  document.addEventListener("keydown", (e) => { const p = document.getElementById("letra-panel"); if (e.key === "Escape" && p) { e.preventDefault(); e.stopImmediatePropagation(); if (p.classList.contains("editing") && !confirm("Aldaketak gorde gabe itxi?")) return; closeLetra(); } }, true);
 
   // ================= GRABAZIOAK (setlisteko abesti bakoitzaren audioa) =================
   const AU_MAX = 60 * 1024 * 1024;
@@ -1670,7 +2254,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     $("dialog").classList.add("stage-dialog");
     $("dialog").innerHTML = `
       <div class="stage-head"><div><div class="stage-title">${esc(sl.izena || "Setlista")}</div><div class="meta sm-hint">Sakatu abesti bat agertoki modua hortik hasteko</div><div class="meta">${sl.boloId ? esc(boloName(sl.boloId)) + " · " : ""}${esc(durTxt(inf))}</div></div></div>
-      <ol class="stage-list${(sl.items || []).some((x) => x.a && hasLetra(abestia(x.a))) ? " has-letra" : ""}">${(() => { const gs = slGroups(sl.items); return (sl.items || []).map((x, i) => { if (x.g !== undefined) { pos = 0; const g = gs.find((z) => z.i === i); return `<li class="st-group"><span>${esc(x.g || "Taldea")}</span><span class="st-meta">${g ? esc(grpTxt(g)) : ""}</span></li>`; } const a = x.a ? abestia(x.a) : null; if (x.a) pos++; return x.a ? `<li data-st-i="${i}" data-st-a="${esc(x.a)}"><span class="st-n">${pos}</span><span class="st-body"><span class="st-name">${esc(itemName(x))}</span>${a && (a.tonua || a.triki || a.iraupena) ? `<span class="st-sub">${[a.tonua ? `<b>${esc(a.tonua)}</b>` : "", a.triki ? "triki " + esc(a.triki) : "", a.iraupena ? esc(fmtDur(durSec(a.iraupena))) : ""].filter(Boolean).join('<i aria-hidden="true">·</i>')}</span>` : ""}${auPill(sl, x, i)}</span>${a && hasLetra(a) ? `<span class="st-lm">${letraBtn(a, false, true)}</span>` : ""}<span class="st-side"><span class="st-l">${a ? letraBtn(a) : ""}</span><span class="st-k">${a ? (canKonp() ? konpSelect(a, i) : konpTag(a)) : ""}</span><span class="st-m">${a && bpmOk(a.bpm) ? metroBtn(a, "st-" + i, true) : ""}</span></span></li>` : `<li class="st-text"><span class="st-n"></span><span class="st-body"><span class="st-name">${esc(x.t)}</span></span><span class="st-side"></span></li>`; }).join(""); })() || `<li class="st-text"><span class="st-n"></span><span class="st-name">Setlista hutsik dago</span></li>`}</ol>
+      <ol class="stage-list${(sl.items || []).some((x) => x.a && hasLetra(abestia(x.a))) ? " has-letra" : ""}">${(() => { const gs = slGroups(sl.items); return (sl.items || []).map((x, i) => { if (x.g !== undefined) { pos = 0; const g = gs.find((z) => z.i === i); return `<li class="st-group"><span>${esc(x.g || "Taldea")}</span><span class="st-meta">${g ? esc(grpTxt(g)) : ""}</span></li>`; } const a = x.a ? abestia(x.a) : null; if (x.a) pos++; return x.a ? `<li data-st-i="${i}" data-st-a="${esc(x.a)}"><span class="st-n">${pos}</span><span class="st-body"><span class="st-name">${esc(itemName(x))}</span>${a && (a.tonua || a.triki || a.iraupena) ? `<span class="st-sub">${[a.tonua ? `<b>${esc(a.tonua)}</b>` : "", a.triki ? "triki " + esc(a.triki) : "", a.iraupena ? esc(fmtDur(durSec(a.iraupena))) : ""].filter(Boolean).join('<i aria-hidden="true">·</i>')}</span>` : ""}${auPill(sl, x, i)}</span>${a && hasLetra(a) ? `<span class="st-lm">${letraBtn(a, false, true)}</span>` : ""}<span class="st-side"><span class="st-l">${a ? letraBtn(a) : ""}</span><span class="st-k">${a ? (canKonp() ? konpSelect(a, i) : konpTag(a)) : ""}</span><span class="st-m${a && canKonp() ? " ed" : ""}">${a && bpmOk(a.bpm) ? metroBtn(a, "st-" + i, true) : ""}${a && canKonp() ? `<button type="button" class="bpm-ed" data-bpm-ed="${esc(a.id)}" aria-label="Tenpoa aldatu: ${esc(a.izena || "")}" title="Tenpoa (BPM) aldatu">${bpmOk(a.bpm) ? "✎ BPM" : "♩ BPM?"}</button>` : ""}</span></span></li>` : `<li class="st-text"><span class="st-n"></span><span class="st-body"><span class="st-name">${esc(x.t)}</span></span><span class="st-side"></span></li>`; }).join(""); })() || `<li class="st-text"><span class="st-n"></span><span class="st-name">Setlista hutsik dago</span></li>`}</ol>
       ${sl.notas ? `<p class="meta" style="margin:0">${esc(sl.notas)}</p>` : ""}
       <div class="actions stage-actions"><button type="button" class="btn primary" data-sm-open="${esc(sl.id)}">⛶ Agertoki modua</button>${state.canWrite && !state.limited ? `<button type="button" class="btn" id="btn-stage-edit">Editatu</button>` : ""}<button type="button" class="btn" id="btn-stage-pdf">PDF</button><button type="button" class="btn" id="btn-print">Inprimatu</button><span class="spacer"></span><button type="button" class="btn primary" id="btn-cancel">Itxi</button></div>`;
     $("overlay").hidden = false;
@@ -1729,6 +2313,8 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
         { id: "pin", label: "PINa (kideak bere izena lotzeko)", type: "text", full: true, placeholder: "6 zenbaki", hint: "Hutsik utzi ez aldatzeko. Ez da inon erakusten." },
         { id: "instrumento", label: "Instrumentua edo zeregina", type: "text", full: true },
         { id: "ordezkoa", label: "Ordezkoa?", type: "yesno", def: false, hint: "Ordezkoak ez dira emanaldietan bere kabuz markatzen" },
+        { id: "letraEditorea", label: "Letrak editatu ditzake?", type: "yesno", def: false, hint: "Bai: setlisteko letrak idatzi eta formatua (koloreak, lodia…) aldatu ahal izango ditu" },
+        { id: "tenpoEditorea", label: "Erritmoa eta tenpoa aldatu ditzake?", type: "yesno", def: false, hint: "Bai: setlistean abestien erritmoa (2/4, 4/4…) eta BPM-ak aldatu ahal izango ditu" },
       ],
     },
     ordezkoa: {
@@ -1738,6 +2324,8 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
         { id: "pin", label: "PINa (kideak bere izena lotzeko)", type: "text", full: true, placeholder: "6 zenbaki", hint: "Hutsik utzi ez aldatzeko. Ez da inon erakusten." },
         { id: "instrumento", label: "Instrumentua edo zeregina", type: "text", full: true },
         { id: "ordezkoa", label: "Ordezkoa?", type: "yesno", def: true, hint: "Ordezkoak ez dira emanaldietan bere kabuz markatzen" },
+        { id: "letraEditorea", label: "Letrak editatu ditzake?", type: "yesno", def: false, hint: "Bai: setlisteko letrak idatzi eta formatua (koloreak, lodia…) aldatu ahal izango ditu" },
+        { id: "tenpoEditorea", label: "Erritmoa eta tenpoa aldatu ditzake?", type: "yesno", def: false, hint: "Bai: setlistean abestien erritmoa (2/4, 4/4…) eta BPM-ak aldatu ahal izango ditu" },
       ],
     },
     bolo: {
@@ -2117,6 +2705,22 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     try { await state.db.collection("abestiak").doc(id).update({ konpasa: none ? null : k, actualizado: new Date().toISOString() }); if (a) a.konpasa = none ? null : k; toast(none ? "Erritmoa kenduta" : "Erritmoa gordeta: " + k); }
     catch (er) { handleWriteError(er); }
   });
+  // ---- Agertokian: tenpoa (BPM) zuzenean aldatu ----
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("[data-bpm-ed]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!canKonp()) return;
+    const id = b.dataset.bpmEd, a = abestia(id); if (!a) return;
+    const v = prompt(`${a.izena || "Abestia"}: tenpoa (BPM, 20–400). Hutsik utzi kentzeko.`, bpmOk(a.bpm) || "");
+    if (v === null) return;
+    const none = !String(v).trim(), n = bpmOk(v);
+    if (!none && !n) { toast("BPM-a 20 eta 400 artean"); return; }
+    try {
+      await state.db.collection("abestiak").doc(id).update({ bpm: none ? null : n, actualizado: new Date().toISOString() });
+      a.bpm = none ? null : n; toast(none ? "Tenpoa kenduta" : "Tenpoa gordeta: " + n + " BPM");
+      if (current && current.kind === "stage") { const sc = $("dialog").scrollTop; openStage(current.id); $("dialog").scrollTop = sc; }
+    } catch (er) { handleWriteError(er); }
+  }, true);
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-metro], [data-metro-input]"); if (!m) return;
     e.preventDefault(); e.stopPropagation();
@@ -2182,6 +2786,9 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     const prev = current.id ? state[def.col].find((x) => x.id === current.id) : null;
     data.actualizado = new Date().toISOString();
     data.creado = prev && prev.creado ? prev.creado : data.actualizado;
+    // Formatudun letra: testua ez bada aldatu, mantendu; aldatu bada, testu berria nagusi (formatua galtzen da).
+    if (current.kind === "abestia" && prev && prev.letraFormatua && String(data.letra || "").trim() === String(prev.letra || "").trim()) data.letraFormatua = prev.letraFormatua;
+    else if (current.kind === "abestia" && prev && prev.letraFormatua) data.letraFormatua = null;
     if ((current.kind === "bolo" || current.kind === "materiala") && prev && prev.ordainduak) data.ordainduak = prev.ordainduak;
     if ((current.kind === "componente" || current.kind === "ordezkoa") && prev) { if (prev.uid) data.uid = prev.uid; if (prev.admin) data.admin = true; }
     const newPin = (current.kind === "componente" || current.kind === "ordezkoa") ? String(data.pin || "").trim() : "";
@@ -2215,7 +2822,9 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
       if (current.kind === "bolo" && !state.limited && String(data.cliente || "").trim() && !bezeroaOf(data.cliente)) {
         try { await state.db.collection("bezeroak").doc().set({ izena: String(data.cliente).trim(), email: data.clienteEmail || "", kontaktua: data.kontaktua || "", tel: data.kontaktuTel || "", creado: data.actualizado, actualizado: data.actualizado }); } catch (er) { console.warn("bezeroa:", er); }
       }
-      closeForm(); toast("Gordeta");
+      closeForm();
+      // Gordetakoa aukeratutako epetik kanpo badago, epe horretara joan (bestela "ez dela gorde" dirudi).
+      if (data.fecha && /^\d{4}/.test(data.fecha) && !inYear(data.fecha)) { state.year = data.fecha.slice(0, 4); render(); toast(`Gordeta · ${state.year}ko epera joan zara`); } else toast("Gordeta");
     } catch (er) { btn.disabled = false; btn.textContent = "Gorde"; handleWriteError(er, true); }
   });
 
@@ -2281,7 +2890,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     if (!ap) return 0;
     const g = rutaGuardada(tray, true); if (g) return num(g.peajes);
     if (typeof window.sustraiRouteKm === "function") { const r = await window.sustraiRouteKm(tray, true); if (r && r.peajes !== undefined) return round2(num(r.peajes)); }
-    let sample = null; try { sample = await window.claude.use("sample"); } catch (er) {}
+    let sample = null; try { sample = await window.__sapi.use("sample"); } catch (er) {}
     if (!sample) throw new Error("no sample");
     const v = await sample.json(rutaPrompt(tray, true), { modelTier: "complex" });
     return round2(num(v && v.peajes));
@@ -2411,7 +3020,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     pages.push(ops);
     const bytes = pdfBytes(pages);
     const fname = list.length === 1 ? `Setlista-${String(list[0].izena || "setlista").replace(/[^\w\-]+/g, "_")}.pdf` : `ERAI-setlistak-${state.year === "all" ? "guztia" : state.year}.pdf`;
-    let dl = null; try { dl = await window.claude.use("downloads"); } catch (er) {}
+    let dl = null; try { dl = await window.__sapi.use("downloads"); } catch (er) {}
     if (!dl) { toast("Ikuspegi honetan ezin da PDFa deskargatu."); return; }
     try { await dl.save({ filename: fname, data: new Blob([bytes], { type: "application/pdf" }) }); toast("PDFa deskargatuta ✓"); }
     catch (er) { if (er && er.code === "declined") return; toast("Ezin izan da PDFa deskargatu."); }
@@ -2503,7 +3112,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     pages.push(ops);
     const bytes = pdfBytes(pages);
     const fname = `ERAI-zorrak-${state.year === "all" ? "guztia" : state.year}-${today()}.pdf`;
-    let dl = null; try { dl = await window.claude.use("downloads"); } catch (er) {}
+    let dl = null; try { dl = await window.__sapi.use("downloads"); } catch (er) {}
     if (!dl) { toast("Ikuspegi honetan ezin da PDFa deskargatu."); return; }
     try { await dl.save({ filename: fname, data: new Blob([bytes], { type: "application/pdf" }) }); toast("PDFa deskargatuta ✓"); }
     catch (er) { if (er && er.code === "declined") return; toast(er && er.code === "rate_limited" ? "Itxaron pixka bat eta saiatu berriro." : "Ezin izan da PDFa deskargatu."); }
@@ -2515,7 +3124,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function gmapsDisponible() {
     if (gmOff) return false;
-    let mcp = null; try { mcp = await window.claude.use("mcp"); } catch (er) {}
+    let mcp = null; try { mcp = await window.__sapi.use("mcp"); } catch (er) {}
     if (!mcp) { gmOff = true; return false; }
     try { const l = await mcp.listTools(GM); if (!l || !l.servers || !l.servers.some((s) => s.server === GM)) { gmOff = true; return false; } } catch (er) { gmOff = true; return false; }
     return true;
@@ -2540,7 +3149,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     return laburrena ? all.reduce((a, b) => (b.km < a.km ? b : a)) : all[0];
   }
   async function gmapsKm(tray, ap) {
-    const mcp = await window.claude.use("mcp");
+    const mcp = await window.__sapi.use("mcp");
     let pts = tray.split(/\s*[–—>→\/]\s*|\s+-\s+|\s+a\s+/).map((x) => x.trim()).filter(Boolean);
     if (pts.length < 2) pts = tray.split("-").map((x) => x.trim()).filter(Boolean);
     if (pts.length < 2) return null;
@@ -2634,7 +3243,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     }
     if (!key) { note.textContent = "Idatzi abiapuntua eta helmuga marratxo batez bereizita: Azpeitia – Gasteiz."; return; }
     let sample = null;
-    try { sample = await window.claude.use("sample"); } catch (er) {}
+    try { sample = await window.__sapi.use("sample"); } catch (er) {}
     // 1) Google Maps, Claude mahaigaineko aplikazioaren nabigatzailearen bidez (ahal denean)
     const rutaHook = typeof window.sustraiRouteKm === "function";
     if (rutaHook || await gmapsDisponible()) {
@@ -2872,7 +3481,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
   async function start() {
     render();
     let db = null, user = null;
-    try { [db, user] = await Promise.all([window.claude && window.claude.use ? window.claude.use("db") : null, window.claude && window.claude.use ? window.claude.use("user") : null]); } catch (e) {}
+    try { [db, user] = await Promise.all([window.__sapi && window.__sapi.use ? window.__sapi.use("db") : null, window.__sapi && window.__sapi.use ? window.__sapi.use("user") : null]); } catch (e) {}
     if (!db) {
       setStatus("Daturik gabe: konexiorik ez");
       showBanner("Ezin izan da datu-basera konektatu. Egiaztatu internet konexioa eta config.js fitxategia.");
@@ -2912,5 +3521,7 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
   start();
 })();
 </script>
+
 </body>
 </html>
+
