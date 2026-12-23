@@ -203,6 +203,15 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin
   .brand-word img { height: 56px; }
   .brand-mark { height: 50px; top: 16px; }
 }
+/* ---- Behera irristatu eguneratzeko ---- */
+#ptr { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 50%; z-index: 40; width: 42px; height: 42px; margin-left: -21px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--accent); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.3); font-size: 22px; line-height: 1; pointer-events: none; opacity: 0; transform: translateY(-60px); }
+#ptr.back { transition: transform .2s, opacity .2s; }
+#ptr.ready { background: var(--accent); color: var(--on-accent); }
+#ptr.load span { animation: ptr-spin .8s linear infinite; }
+#ptr span { display: block; }
+html.ptr-on { overscroll-behavior-y: contain; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media print { #ptr { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .field.sep { font-family: var(--font-display); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: fit-content; }
@@ -551,7 +560,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script>/* ERAI — Firebase egokitzailea.
    Aplikazioak erabiltzen duen window.__sapi.use(...) interfazea Firebase-ren gainean eskaintzen du:
    db (Firestore), user (saioa), downloads (fitxategiak deskargatu). Besteak (sample, mcp) ez daude. */
@@ -3466,6 +3475,45 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
   const setStatus = (text) => { $("sync-status").textContent = text; };
   const showBanner = (text) => { const b = $("banner"); b.textContent = text; b.hidden = !text; };
 
+  // ---- Behera irristatu eguneratzeko (pantaila nagusian instalatutako aplikazioan; nabigatzaileek berea dute) ----
+  const PTR_KEY = "sustrai-ptr";
+  (function pullToRefresh() {
+    let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    const installed = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    if (!installed && !framed) return;
+    document.documentElement.classList.add("ptr-on");
+    const el = document.createElement("div"); el.id = "ptr"; el.setAttribute("aria-hidden", "true"); el.innerHTML = "<span>↻</span>"; document.body.appendChild(el);
+    const LIMIT = 70; let x0 = 0, y0 = 0, on = false, pull = 0, loading = false;
+    const top = () => (window.scrollY || document.documentElement.scrollTop || 0) <= 0;
+    // Formulario bat, agertoki modua edo letra irekita badago, ez eguneratu (idatzitakoa ez galtzeko).
+    const free = (t) => $("overlay").hidden && !document.querySelector("#stagemode, #letra-panel") && !(t.closest && t.closest("input, select, textarea, #au-bar"));
+    const draw = () => { el.style.opacity = Math.min(1, pull / 40); el.style.transform = `translateY(${Math.min(pull, 100) - 60}px)`; el.firstChild.style.transform = `rotate(${pull * 3}deg)`; el.classList.toggle("ready", pull >= LIMIT); };
+    const reset = () => { on = false; pull = 0; el.classList.add("back"); el.classList.remove("ready", "load"); el.style.opacity = ""; el.style.transform = ""; };
+    document.addEventListener("touchstart", (e) => {
+      if (loading) return;
+      if (e.touches.length !== 1) { if (on) reset(); return; }
+      on = top() && free(e.target); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; pull = 0;
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!on || loading) return;
+      const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+      if (!pull && (dy < 0 || Math.abs(dx) > Math.abs(dy))) { on = false; return; }
+      if (e.cancelable) e.preventDefault();
+      el.classList.remove("back"); pull = Math.max(0, dy * 0.5); draw();
+    }, { passive: false });
+    document.addEventListener("touchend", () => {
+      if (!on || loading) return;
+      if (pull < LIMIT) return reset();
+      if (navigator.onLine === false) { reset(); return toast("Ez dago internet konexiorik"); }
+      loading = true; el.classList.add("load"); el.firstChild.style.transform = "";
+      try { sessionStorage.setItem(PTR_KEY, JSON.stringify({ tab: state.tab, year: state.year })); } catch (e) {}
+      // "?r=" helbide berria: iPhoneak ez dezan gordetako index.html zaharra erabili.
+      setTimeout(() => { if (framed) location.reload(); else location.replace(location.pathname + "?r=" + Date.now()); }, 250);
+      setTimeout(() => { loading = false; reset(); }, 8000);
+    });
+    document.addEventListener("touchcancel", () => { if (on && !loading) reset(); });
+  })();
+
   window.addEventListener("sustrai-pins", () => { if ($("overlay").hidden) render(); });
   // ---- Bertsio berria dagoen begiratu (iPhone-ko aplikazioak index.html zaharra gordetzen du) ----
   (function autoUpdate() {
@@ -3502,6 +3550,8 @@ Responde SOLO con JSON: {"km": number, "peajes": number, "ruta": string}`;
     try { state.limited = !(user && (await user.isOwner())); } catch (e) { state.limited = true; }
     if (state.limited && user) { try { const me = await user.me(); state.myEmail = me.email ? String(me.email).trim().toLowerCase() : null; state.myId = me.id || null; } catch (e) {} }
     state.tab = "bolos";
+    // Behera irristatuta eguneratu bada, lehengo fitxara eta epera itzuli.
+    try { const p = JSON.parse(sessionStorage.getItem(PTR_KEY) || "null"); sessionStorage.removeItem(PTR_KEY); if (p) { if (TABS.some((t) => t.id === p.tab)) state.tab = p.tab; if (p.year) state.year = p.year; } } catch (e) {}
     render();
     const timer = setTimeout(() => setStatus("Oraindik ezin dira datuak kargatu"), 10000);
     const SL_COLS = ["abestiak", "setlistak"];
