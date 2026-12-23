@@ -3,8 +3,8 @@
   "short_name": "ERAI",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#141012",
-  "theme_color": "#141012",
+  "background_color": "#165e5e",
+  "theme_color": "#165e5e",
   "icons": [
     {
       "src": "icon-192.png",
