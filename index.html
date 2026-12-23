@@ -551,7 +551,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-<script src="config.js?v=20261208c"></script>
+<script src="config.js?v=20261223a"></script>
 <script>/* ERAI — Firebase egokitzailea.
    Aplikazioak erabiltzen duen window.__sapi.use(...) interfazea Firebase-ren gainean eskaintzen du:
    db (Firestore), user (saioa), downloads (fitxategiak deskargatu). Besteak (sample, mcp) ez daude. */
@@ -1073,7 +1073,11 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     ["sinfactura", `Gipuzkoan · fakturarik gabe (${money(t.sinFactura)})`],
     ["factura2", `Gipuzkoatik kanpo · fakturarekin (${money(t.factura2)} + BEZ)`],
     ["sinfactura2", `Gipuzkoatik kanpo · fakturarik gabe (${money(t.sinFactura2)})`],
+    ["facturalibre", "Beste kopuru bat · fakturarekin (+ BEZ)"],
+    ["sinfacturalibre", "Beste kopuru bat · fakturarik gabe"],
   ]; };
+  // "Beste kopuru bat": aurrekontua eskuz jartzen da eta ez da inoiz bere kabuz aldatzen.
+  const esLibre = (m) => String(m || "").endsWith("libre");
 
   // ---------- Estado ----------
   const state = {
@@ -2353,9 +2357,9 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
         { id: "bidea", label: "Nondik jarri dira harremanetan", type: "select", options: BIDEAK, def: "" },
         { sep: "Tarifa" },
         { id: "modalidad", label: "Tarifa", type: "select", def: "factura", full: true, options: modalidadOpts() },
-        { id: "cena", label: "Afaria edo bazkaria barne?", type: "cena3", def: true, full: true, hint: `Ezetz bada, +${money(tarifa().extra)} aurrekontuan, kideen artean banatuta` },
+        { id: "cena", label: "Afaria edo bazkaria barne?", type: "cena3", def: true, full: true, hint: `Ezetz bada, +${money(tarifa().extra)} aurrekontuan, kideen artean banatuta. "Beste kopuru bat" tarifan, aurrekontua ez da aldatzen` },
         { id: "afariOrdainketak", label: "Nork ordaindu du afaria edo bazkaria? (€)", type: "pagadores", full: true, hint: "Emanaldiko kideen artean banatzen da, bidaiekin batera." },
-        { id: "presupuesto", label: "Aurrekontua (€, BEZik gabe)", type: "number", step: "0.01", min: "0", required: true, def: tarifa().factura, hint: "Bere kabuz betetzen da; alda dezakezu" },
+        { id: "presupuesto", label: "Aurrekontua (€, BEZik gabe)", type: "number", step: "0.01", min: "0", required: true, def: tarifa().factura, hint: "Bere kabuz betetzen da; alda dezakezu. Nahi duzun kopurua jartzeko, aukeratu tarifan \"Beste kopuru bat\"" },
         { id: "pagoIntegrante", label: "Kideko ordainketa (€)", type: "number", step: "0.01", min: "0", required: true, def: tarifa().pago1, hint: `${money(tarifa().pago1)} Gipuzkoan · ${money(tarifa().pago2)} Gipuzkoatik kanpo` },
         { id: "facturaNum", label: "Faktura zenbakia", type: "text", def: "", suggest: true, full: true },
         { id: "facturaEmitida", label: "Faktura emanda?", type: "yesno", def: false },
@@ -2616,6 +2620,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
     const mod = $("fld-modalidad").value;
     const r = $("dialog").querySelector('input[name="fld-cena"]:checked');
     const cena = r ? r.value !== "0" : true;
+    if (esLibre(mod)) { syncPagoExtra(); syncFacturaNum(); return; }
     $("fld-presupuesto").value = precioAuto(mod, cena);
     $("fld-pagoIntegrante").value = pagoAuto(mod);
     $("fld-pagoIntegrante").dataset.extra = "0";
@@ -2634,7 +2639,7 @@ textarea.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
   function syncFacturaNum() { syncAfari(); const sf = esSinFactura($("fld-modalidad").value); ["wrap-facturaNum", "wrap-facturaEmitida"].forEach((k) => { const w = $(k); if (w) w.style.display = sf ? "none" : ""; }); }
   $("dialog").addEventListener("change", (e) => {
     if (!current) return;
-    if (current.kind === "bolo" && (e.target.id === "fld-modalidad" || e.target.name === "fld-cena")) boloTarifa();
+    if (current.kind === "bolo" && (e.target.id === "fld-modalidad" || e.target.name === "fld-cena")) { boloTarifa(); if (e.target.id === "fld-modalidad" && esLibre(e.target.value)) { const p = $("fld-presupuesto"); p.focus(); p.select(); } }
     if (current.kind === "bolo" && e.target.classList.contains("coche-ap")) { const row = e.target.closest(".coche-row"); if (!e.target.checked) { row.querySelector(".coche-peajes").value = "0.00"; } if (row.querySelector(".coche-tray").value.trim()) { row.dataset.tray = ""; calcRuta(row, row.querySelector(".coche-calc")); } }
     if (current.kind === "bolo" && e.target.classList.contains("coche-tray")) { const row = e.target.closest(".coche-row"); if (e.target.value.trim() && e.target.value.trim() !== row.dataset.tray) calcRuta(row, row.querySelector(".coche-calc")); }
     if (current.kind === "bolo" && e.target.classList.contains("coche-ida")) {
