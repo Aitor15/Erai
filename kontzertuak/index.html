@@ -211,7 +211,8 @@ function subs(){
 let YR0=false;const E={g:false,r:false,b:null,off:false},EG="g1794635950221",NI="51r4q59660vdrn9p17xi";
 const nrm=x=>String(x||"").trim().toLocaleLowerCase("eu").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const ttl=x=>{x=String(x||"").trim();return x===x.toLocaleUpperCase("eu")?x.toLocaleLowerCase("eu").replace(/(^|[\s(\-\/])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase("eu")):x};
-function fromBolo(b){let c=String(b.kontaktua||"").trim(),p=String(b.kontaktuTel||"").trim();if(/^\+?[\d\s]{9,}$/.test(c)){p=p||c;c=""}
+const cln=x=>String(x||"").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").replace(/\u00a0/g," ").trim(),PH=/^\+?[\d\s().-]{9,}$/;
+function fromBolo(b){let c=cln(b.kontaktua),p=cln(b.kontaktuTel);if(PH.test(c)){p=p||c;c=""}
  return{date:b.fecha,time:b.ordua||"",city:ttl(b.evento),venue:String(b.helbidea||"").trim(),fee:+b.pagoIntegrante||0,contact:c,phone:p}}
 function eraiSync(){if(E.off||PEND||!E.g||!E.r||!E.b||!groups.some(g=>g.id===EG))return;
  const berri=[],seenB=new Set(),W=(id,o,m)=>DB.doc("gigs/"+id).set(o,m).catch(()=>{E.off=true;toast("⚠ Ezin izan dira ERAIko kontzertuak gorde.")});
@@ -222,7 +223,7 @@ function eraiSync(){if(E.off||PEND||!E.g||!E.r||!E.b||!groups.some(g=>g.id===EG)
   const hr=(a,z)=>a?a+(z?"–"+z:""):"",nt=[[hr(b.ordua,b.amaiera),hr(b.ordua2,b.amaiera2)].filter(x=>x.includes("–")||(x&&x!==b.ordua)).join(" / "),String(b.fitxaOharrak||"").trim()].filter(Boolean).join("\n");
   if(!g){if(!ok)return;const id="erai_"+b.id;W(id,{...w,id,erai:b.id,group:EG,status:"conf",paid:false,setlist:"",notes:nt,pushed:[],created:Date.now(),by:ME});berri.push(w);return}
   used.add(g.id);const d={};Object.keys(w).forEach(k=>{if(w[k]!==""&&(k==="city"?nrm(g.city)!==nrm(w.city):g[k]!==w[k]))d[k]=w[k]});
-  if(g.time&&!w.time)d.time="";
+  if(g.time&&!w.time)d.time="";if(!w.contact&&PH.test(cln(g.contact)))d.contact="";
   const st=ok?"conf":"pend";if(g.status!==st)d.status=st;if(g.erai!==b.id)d.erai=b.id;if(g.eraiGone)d.eraiGone=false;if(!g.notes&&nt)d.notes=nt;
   if(Object.keys(d).length)W(g.id,d,{merge:true})});
  gigs.forEach(g=>{if(g.erai&&!seenB.has(g.erai)&&!g.eraiGone)W(g.id,{eraiGone:true},{merge:true})});
