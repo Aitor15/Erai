@@ -9,5 +9,5 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   const lib = (u.hostname === "www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (lib) e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((x) => keep(e.request, x))));
-  else if (u.origin === location.origin) e.respondWith(fetch(e.request).then((x) => keep(e.request, x)).catch(() => caches.match(e.request).then((r) => r || Response.error())));
+  else if (u.origin === location.origin) e.respondWith(fetch(e.request, { cache: "no-cache" }).then((x) => keep(e.request, x)).catch(() => caches.match(e.request).then((r) => r || Response.error())));
 });

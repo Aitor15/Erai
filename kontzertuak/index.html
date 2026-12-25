@@ -198,8 +198,8 @@ const save=()=>later("gigs"),saveG=()=>later("groups");
 function subs(){
  const unique=()=>{const m={};gigs.forEach(g=>{if(g.group&&!m[g.group])m[g.group]={id:g.group,name:g.gname||"Grupo",color:g.gcolor||"#888",photo:g.gphoto||""}});return Object.values(m)};
  if(CAN){
-  DB.collection("gigs").onSnapshot(s=>{E.g=!s.metadata.fromCache;gigs=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.date);sh.gigs={};sh.pushed={};gigs.forEach(g=>{sh.gigs[g.id]=JSON.stringify(g);sh.pushed[g.id]=g.pushed||[];(g.pushed||[]).forEach(u=>{sh.ag[u+"/"+g.id]=sh.ag[u+"/"+g.id]||"?"})});render();eraiSync()},denied);
-  DB.collection("groups").onSnapshot(s=>{E.r=!s.metadata.fromCache;if(PEND)return;groups=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.id);sh.groups={};groups.forEach(g=>sh.groups[g.id]=JSON.stringify(g));render();eraiSync()},denied);
+  DB.collection("gigs").onSnapshot(s=>{E.g=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;gigs=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.date);sh.gigs={};sh.pushed={};gigs.forEach(g=>{sh.gigs[g.id]=JSON.stringify(g);sh.pushed[g.id]=g.pushed||[];(g.pushed||[]).forEach(u=>{sh.ag[u+"/"+g.id]=sh.ag[u+"/"+g.id]||"?"})});if(!YR0&&gigs.length){YR0=true;const n=gigs.filter(g=>g.date>=today&&g.status!=="canc").map(g=>g.date).sort()[0];if(n)yrF=n.slice(0,4)}render();eraiSync()},denied);
+  DB.collection("groups").onSnapshot(s=>{E.r=!s.metadata.fromCache&&!s.metadata.hasPendingWrites;if(PEND)return;groups=s.docs.map(d=>cl(d.data())).filter(g=>g&&g.id);sh.groups={};groups.forEach(g=>sh.groups[g.id]=JSON.stringify(g));render();eraiSync()},denied);
   DB.bolos(s=>{E.b=s.metadata.fromCache?null:s.docs.map(d=>({...cl(d.data()),id:d.id}));eraiSync()},()=>toast("⚠ Ezin izan dira ERAIko kontzertuak irakurri."));
  }else if(ME){let f1=false;
   DB.collection("agenda/"+ME+"/gigs").onSnapshot(s=>{const add=[];if(f1)s.docChanges().forEach(c=>{if(c.type==="added")add.push(cl(c.doc.data()))});
@@ -208,7 +208,7 @@ function subs(){
    f1=true;render();const n=add.filter(rel);if(n.length)toast(`🔔 Kontzertu berria: ${n[0].city||n[0].venue||"izenik gabe"} · ${dd(n[0].date).toLocaleDateString("eu-ES",{day:"numeric",month:"short"})}${n.length>1?` (+${n.length-1} gehiago)`:""}`)},()=>{});
  }}
 // ---- ERAI: baieztatutako kontzertuak zuzenean ERAIren datu-basetik (irakurri bakarrik) ----
-const E={g:false,r:false,b:null,off:false},EG="g1794635950221",NI="51r4q59660vdrn9p17xi";
+let YR0=false;const E={g:false,r:false,b:null,off:false},EG="g1794635950221",NI="51r4q59660vdrn9p17xi";
 const nrm=x=>String(x||"").trim().toLocaleLowerCase("eu").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const ttl=x=>{x=String(x||"").trim();return x===x.toLocaleUpperCase("eu")?x.toLocaleLowerCase("eu").replace(/(^|[\s(\-\/])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase("eu")):x};
 function fromBolo(b){let c=String(b.kontaktua||"").trim(),p=String(b.kontaktuTel||"").trim();if(/^\+?[\d\s]{9,}$/.test(c)){p=p||c;c=""}
